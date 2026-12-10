@@ -1047,11 +1047,9 @@ function renderCart() {
 function renderCheckout() {
   const t = totals();
   const pays = [
-    {id:'yape', logo:'<span class="plogo yape">yape</span>', t:'Yape', s:'Aprueba desde tu app en segundos', x:`Te llegará una notificación para aprobar el pago.<div class="fld"><span>+51</span><input type="tel" value="987 654 321" aria-label="Celular Yape"></div>`},
+    {id:'yape', logo:'<span class="plogo yape">yape</span>', t:'Yape', s:'Pagas aquí mismo, sin salir de la app', x:`Ingresa tu celular y el código de aprobación que ves en tu app Yape.<div class="fld"><span>+51</span><input type="tel" value="987 654 321" aria-label="Celular Yape"></div><div class="fld"><span>Código</span><input type="tel" inputmode="numeric" maxlength="6" value="123456" aria-label="Código de aprobación Yape"></div>`},
     {id:'plin', logo:'<span class="plogo plin">plin</span>', t:'Plin', s:'Desde la app de tu banco', x:`Escanea el QR o usa tu número al confirmar.<div class="fld"><span>+51</span><input type="tel" value="987 654 321" aria-label="Celular Plin"></div>`},
-    {id:'card', logo:`<span class="plogo card">${I('card')}</span>`, t:'Tarjeta', s:'Débito o crédito', x:`<div class="cardsv"><em>VISA</em>•••• 4821<span style="margin-left:auto;color:var(--muted);font-size:12px">Guardada</span></div>`},
-    {id:'cash', logo:`<span class="plogo cash">${I('cash')}</span>`, t:'Efectivo en caja', s:'Pagas en caja al terminar', x:`Tu pedido entra a barra al confirmar. Pagas en caja antes de irte 🙌`},
-  ];
+    {id:'card', logo:`<span class="plogo card">${I('card')}</span>`, t:'Tarjeta', s:'Débito o crédito', x:`<div class="cardsv"><em>VISA</em>•••• 4821<span style="margin-left:auto;color:var(--muted);font-size:12px">Guardada</span></div>`},  ];
   scr('checkout').innerHTML = `<div class="scroll">
     <div class="stick"><div class="bar"><button class="ib" data-act="back" aria-label="Volver">${I('back')}</button><div class="bar-t"><h2>Pagar</h2><small>Último paso, prometido</small></div></div></div>
     <div class="card cblock sum" id="sum">
@@ -1337,7 +1335,7 @@ document.addEventListener('click', e => {
     case 'doc': S.doc = id; { const sc = $('.scroll', scr('checkout')), y = sc.scrollTop; renderCheckout(); $('.scroll', scr('checkout')).scrollTop = y; } break;
     case 'confirm': {
       if (!cart.length) return;
-      t.disabled = true; t.innerHTML = `<span>${S.pay === 'yape' ? 'Esperando aprobación en Yape…' : S.pay === 'plin' ? 'Conectando con Plin…' : 'Confirmando…'}</span><span class="spin"></span>`;
+      t.disabled = true; t.innerHTML = `<span>${S.pay === 'yape' ? 'Validando tu pago Yape…' : S.pay === 'plin' ? 'Conectando con Plin…' : 'Confirmando…'}</span><span class="spin"></span>`;
       setTimeout(() => placeOrder(false), 1300);
       break; }
     case 'gohome': back(); break;
