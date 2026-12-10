@@ -3,54 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pide LUCET</title>
-<meta name="description" content="Demo navegable de la carta digital y app de pedidos de LUCET, campus PUCP.">
+<title>Abba · Café con propósito</title>
+<meta name="description" content="Demo navegable de la carta digital y app de pedidos de Abba, café con propósito en Pueblo Libre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Playfair+Display:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F7F5F8; --surface:#FFFFFF; --surface-2:#F2EEF4; --text:#1B1420; --muted:#6F6679; --line:#E9E4ED;
-  --brand:#E6007A; --brand-ink:#FFFFFF; --brand-soft:#FFE6F2; --brand-deep:#B8005F;
-  --blue:#1479E0; --blue-soft:#E4F0FD;
-  --warm:#FF9F1C; --warm-soft:#FFF1DC;
-  --ok:#0E8F44; --ok-soft:#E2F5E9; --warn:#B86E00; --warn-soft:#FFF1D6; --bad:#C8243C;
-  --shadow:0 1px 2px rgba(60,10,40,.05),0 10px 28px -8px rgba(60,10,40,.14);
-  --glass:rgba(255,255,255,.86);
-  --page:#EFEAF2; --page-2:#E6DEEB;
-  --ff-d:'Outfit',system-ui,sans-serif; --ff:'Plus Jakarta Sans',system-ui,sans-serif;
+  --bg:#FCFAF3; --surface:#FFFFFF; --surface-2:#F5F0E3; --text:#332D27; --muted:#7A6F62; --line:#EAE3D3;
+  --brand:#434C1B; --brand-ink:#FCFAF3; --brand-soft:#ECEEDB; --brand-deep:#2D3319;
+  --blue:#B8603A; --blue-soft:#F8E6DC;
+  --warm:#D4805C; --warm-soft:#F8E9DF;
+  --ok:#4E7A2E; --ok-soft:#E6F0DA; --warn:#A8581F; --warn-soft:#F8E6D3; --bad:#B23A2E;
+  --shadow:0 1px 2px rgba(51,45,39,.05),0 10px 28px -8px rgba(51,45,39,.16);
+  --glass:rgba(252,250,243,.88);
+  --page:#EFE9DA; --page-2:#E4DAC4;
+  --ff-d:'Playfair Display',Georgia,serif; --ff:'DM Sans',system-ui,sans-serif; --ff-w:'Shrikhand',Georgia,serif;
   --sb:50px; --tabh:84px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#100C13; --surface:#1B1620; --surface-2:#262030; --text:#F6F1F8; --muted:#A99FB3; --line:#302839;
-    --brand:#F2188A; --brand-ink:#FFFFFF; --brand-soft:#3A1028; --brand-deep:#A8005A;
-    --blue:#4AA3FF; --blue-soft:#10263F; --warm:#FFB547; --warm-soft:#33240D;
-    --ok:#3DD17A; --ok-soft:#0F2C1B; --warn:#FFB547; --warn-soft:#33240D; --bad:#FF6479;
+    --bg:#15130E; --surface:#211E17; --surface-2:#2C281F; --text:#F5F0E3; --muted:#ABA08F; --line:#383227;
+    --brand:#B9C774; --brand-ink:#1D210B; --brand-soft:#2E3318; --brand-deep:#8F9C4E;
+    --blue:#EBA07F; --blue-soft:#3A2519; --warm:#EBA07F; --warm-soft:#3A2519;
+    --ok:#9BC46A; --ok-soft:#24301A; --warn:#F0A868; --warn-soft:#3A2715; --bad:#F08070;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -8px rgba(0,0,0,.6);
-    --glass:rgba(27,22,32,.86);
-    --page:#0A080C; --page-2:#16111A;
+    --glass:rgba(33,30,23,.88);
+    --page:#0D0C09; --page-2:#1C1912;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#100C13; --surface:#1B1620; --surface-2:#262030; --text:#F6F1F8; --muted:#A99FB3; --line:#302839;
-  --brand:#F2188A; --brand-ink:#FFFFFF; --brand-soft:#3A1028; --brand-deep:#A8005A;
-  --blue:#4AA3FF; --blue-soft:#10263F; --warm:#FFB547; --warm-soft:#33240D;
-  --ok:#3DD17A; --ok-soft:#0F2C1B; --warn:#FFB547; --warn-soft:#33240D; --bad:#FF6479;
+  --bg:#15130E; --surface:#211E17; --surface-2:#2C281F; --text:#F5F0E3; --muted:#ABA08F; --line:#383227;
+  --brand:#B9C774; --brand-ink:#1D210B; --brand-soft:#2E3318; --brand-deep:#8F9C4E;
+  --blue:#EBA07F; --blue-soft:#3A2519; --warm:#EBA07F; --warm-soft:#3A2519;
+  --ok:#9BC46A; --ok-soft:#24301A; --warn:#F0A868; --warn-soft:#3A2715; --bad:#F08070;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -8px rgba(0,0,0,.6);
-  --glass:rgba(27,22,32,.86);
-  --page:#0A080C; --page-2:#16111A;
+  --glass:rgba(33,30,23,.88);
+  --page:#0D0C09; --page-2:#1C1912;
   color-scheme:dark;
 }
+.wm{font-family:var(--ff-w);font-weight:400;color:var(--brand);letter-spacing:.01em;line-height:1}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:radial-gradient(1200px 700px at 20% 0%,var(--page-2),var(--page));color:var(--text);font:15px/1.45 var(--ff);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
+h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:0;line-height:1.15}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .i.fill{fill:currentColor;stroke:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -58,7 +59,7 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 /* ---------- stage & device ---------- */
 .stage{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:56px;padding:16px 24px}
 .device{width:414px;height:868px;border-radius:62px;padding:12px;background:#0B0A0D;flex:none;position:relative;transform-origin:top center;
-  box-shadow:0 0 0 2px #2B2631,0 0 0 7px #16131A,0 50px 90px -30px rgba(90,0,50,.55)}
+  box-shadow:0 0 0 2px #2E2A24,0 0 0 7px #17150F,0 50px 90px -30px rgba(50,40,20,.55)}
 .app{width:390px;height:844px;border-radius:50px;overflow:hidden;overflow:clip;position:relative;background:var(--bg);isolation:isolate}
 .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:300}
 .statusbar{position:absolute;inset:0 0 auto;height:var(--sb);display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0 40px;font:700 15px var(--ff);z-index:290;pointer-events:none;transition:color .3s}
@@ -89,12 +90,12 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .ib{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);position:relative;flex:none;transition:transform .15s}
 .ib:active{transform:scale(.92)}
 .ib.glass{background:var(--glass);backdrop-filter:blur(10px);border-color:transparent}
-.ib .badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font:800 11px/20px var(--ff);text-align:center;padding:0 5px;border:2px solid var(--bg)}
+.ib .badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font:800 11px/20px var(--ff);text-align:center;padding:0 5px;border:2px solid var(--bg)}
 .t-sun{display:none}
 [data-dark="1"] .t-sun{display:block}
 [data-dark="1"] .t-moon{display:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
-.btn{height:58px;border-radius:19px;background:var(--brand);color:var(--brand-ink);font:700 16px var(--ff-d);width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px;transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--brand) 70%,transparent)}
+.btn{height:58px;border-radius:19px;background:var(--brand);color:var(--brand-ink);font:700 16px var(--ff);width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px;transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--brand) 70%,transparent)}
 .btn:active{transform:scale(.97)}
 .btn.center{justify-content:center}
 .btn.sm{height:50px;font-size:15px;border-radius:16px}
@@ -114,21 +115,22 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .stock i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
 .stock.low{color:var(--warn)}
 .stock.out{color:var(--muted)}
-.tagb{display:inline-flex;align-items:center;gap:4px;font:800 11px var(--ff);padding:5px 9px;border-radius:999px;background:var(--brand);color:#fff}
+.tagb{display:inline-flex;align-items:center;gap:4px;font:800 11px var(--ff);padding:5px 9px;border-radius:999px;background:var(--brand);color:var(--brand-ink)}
 .tagb .i{width:13px;height:13px}
-.tagb.new{background:var(--blue)}
+.tagb.new{background:var(--blue);color:#fff}
+.tagb.frio{background:#5C8AA0;color:#fff}
 .tagb.veg{background:var(--ok)}
 
 /* add controls */
-.plus{width:42px;height:42px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;transition:transform .15s;box-shadow:0 8px 16px -8px var(--brand)}
+.plus{width:42px;height:42px;border-radius:14px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;transition:transform .15s;box-shadow:0 8px 16px -8px var(--brand)}
 .plus:active{transform:scale(.88)}
 .plus .i{width:22px;height:22px;stroke-width:2.6}
-.plus.wide{width:auto;padding:0 14px;display:flex;gap:6px;font:700 14px var(--ff-d)}
+.plus.wide{width:auto;padding:0 14px;display:flex;gap:6px;font:700 14px var(--ff)}
 .plus.wide .i{width:18px;height:18px}
 .stepper{display:inline-flex;align-items:center;background:var(--brand-soft);border-radius:14px;height:42px;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 .stepper button{width:40px;height:42px;display:grid;place-items:center;color:var(--brand)}
 .stepper button .i{stroke-width:2.6}
-.stepper b{min-width:22px;text-align:center;font:800 16px var(--ff-d);color:var(--brand);font-variant-numeric:tabular-nums}
+.stepper b{min-width:22px;text-align:center;font:800 16px var(--ff);color:var(--brand);font-variant-numeric:tabular-nums}
 .stepper.neutral{background:var(--surface-2)}
 .stepper.neutral button,.stepper.neutral b{color:var(--text)}
 .soldout{font:700 12.5px var(--ff);color:var(--muted);background:var(--surface-2);padding:10px 12px;border-radius:12px}
@@ -136,7 +138,9 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 
 /* ---------- home ---------- */
 .hhead{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sb) + 4px) 16px 2px}
-.hlogo{height:38px;width:auto}
+.hlogo{display:flex;flex-direction:column;line-height:1}
+.hlogo .wm{font-size:34px}
+.hlogo small{font:600 10.5px var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .hbtns{display:flex;gap:8px}
 .hello{padding:14px 16px 0}
 .hello p{color:var(--muted);font-weight:600}
@@ -158,17 +162,17 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .cimg{width:72px;height:72px;border-radius:24px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow);transition:transform .18s}
 .cimg img{width:100%;height:100%;object-fit:cover}
 .cat:active .cimg{transform:scale(.92)}
-.promo{margin:18px 16px 0;width:calc(100% - 32px);height:188px;border-radius:26px;overflow:hidden;position:relative;text-align:left;color:#fff;display:block;box-shadow:0 18px 34px -18px rgba(180,0,90,.7)}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s}
+.promo{margin:18px 16px 0;width:calc(100% - 32px);height:200px;border-radius:26px;overflow:hidden;position:relative;text-align:left;color:#fff;display:block;box-shadow:0 18px 34px -18px rgba(45,51,25,.75)}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;transform:scale(1.02);transition:transform .6s}
 .promo:active img{transform:scale(1.08)}
-.promo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(200,0,105,.97) 0%,rgba(200,0,105,.86) 44%,rgba(200,0,105,.1) 80%);z-index:1}
+.promo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(45,51,25,.96) 0%,rgba(52,59,28,.84) 46%,rgba(52,59,28,.05) 82%);z-index:1}
 .promo-in{position:relative;z-index:2;padding:18px 18px;height:100%;display:flex;flex-direction:column;max-width:72%}
-.kick{font:700 11px var(--ff);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:4px 9px;border-radius:999px;align-self:flex-start}
+.kick{font:700 11px var(--ff);letter-spacing:.06em;text-transform:uppercase;background:rgba(212,128,92,.9);padding:4px 9px;border-radius:999px;align-self:flex-start}
 .promo h2{font-size:25px;font-weight:800;margin-top:10px}
 .promo p{font-size:12.5px;opacity:.92;margin-top:4px;line-height:1.35}
 .promo-price{margin-top:auto;display:flex;align-items:center;gap:10px}
 .promo-price b{font:800 26px var(--ff-d)}
-.promo-price .go{display:inline-flex;align-items:center;gap:2px;background:#fff;color:#C20068;font:700 13px var(--ff-d);padding:7px 10px 7px 12px;border-radius:12px}
+.promo-price .go{display:inline-flex;align-items:center;gap:2px;background:#fff;color:#434C1B;font:700 13px var(--ff);padding:7px 10px 7px 12px;border-radius:12px}
 .promo-price .go .i{width:16px;height:16px}
 .again{margin:14px 16px 0;padding:12px;display:flex;align-items:center;gap:12px}
 .again-thumbs{display:flex;flex:none}
@@ -176,9 +180,9 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .again-thumbs img+img{margin-left:-14px}
 .again-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .again-txt small{font:700 11px var(--ff);color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
-.again-txt b{font:700 14px var(--ff-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.again-txt b{font:700 14px var(--ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .again-txt span{font-size:12px;color:var(--muted)}
-.btn-mini{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);font:700 13px var(--ff-d);padding:10px 12px;border-radius:13px;flex:none}
+.btn-mini{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);font:700 13px var(--ff);padding:10px 12px;border-radius:13px;flex:none}
 .btn-mini .i{width:16px;height:16px}
 .sec{margin-top:28px}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px 12px;gap:12px}
@@ -189,12 +193,18 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .tlist{display:flex;gap:10px}
 .titem{flex:1;min-width:0;text-align:center;font:600 11.5px/1.25 var(--ff)}
 .titem img{width:100%;aspect-ratio:1;border-radius:16px;object-fit:cover;margin-bottom:6px}
+.titem small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.status .mesa{color:var(--blue);background:var(--blue-soft);border-color:transparent}
+.verse{margin:0 16px;padding:18px 20px 18px 58px;position:relative;background:var(--brand);color:var(--brand-ink);border:0}
+.verse .wm{position:absolute;left:16px;top:8px;font-size:58px;color:#D4805C}
+.verse p{font:600 18px/1.35 var(--ff-d);font-style:italic}
+.verse small{display:block;margin-top:8px;font:700 11.5px var(--ff);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .pops{padding-bottom:6px}
 .mcard{width:164px;text-align:left;cursor:pointer}
 .mimg{position:relative;height:124px;border-radius:20px;overflow:hidden;background:var(--surface-2)}
 .mimg img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .mcard:active .mimg img{transform:scale(1.06)}
-.rank{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font:800 12px var(--ff-d);padding:3px 8px;border-radius:9px}
+.rank{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font:800 12px var(--ff);padding:3px 8px;border-radius:9px}
 .mimg .stock{position:absolute;left:8px;bottom:8px;font-size:10.5px;padding:4px 7px}
 .mcard h3{font-size:15px;font-weight:600;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mfoot{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 0}
@@ -219,41 +229,42 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .tab .dot{position:absolute;top:0;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--surface);display:none}
 .tab.live .dot{display:block}
 .app.no-tab .tabbar{transform:translateY(110%)}
-.cartpill{position:absolute;left:16px;right:16px;bottom:calc(var(--tabh) + 12px);height:62px;border-radius:21px;z-index:45;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px;color:#fff;
+.cartpill{position:absolute;left:16px;right:16px;bottom:calc(var(--tabh) + 12px);height:62px;border-radius:21px;z-index:45;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px;color:var(--brand-ink);
   background:linear-gradient(120deg,var(--brand),var(--brand-deep));box-shadow:0 18px 30px -12px color-mix(in srgb,var(--brand) 80%,transparent);
   transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .25s,bottom .35s}
 .app.has-cart .cartpill{transform:none;opacity:1;pointer-events:auto}
 .app.no-tab .cartpill{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 .app.no-chrome .cartpill{transform:translateY(160%);opacity:0;pointer-events:none}
 .cp-bag{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;position:relative}
-.cp-bag b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--brand-deep);font:800 12px/22px var(--ff-d);text-align:center;padding:0 5px}
-.cp-t{flex:1;text-align:left;font:700 16px var(--ff-d);line-height:1.1}
+.cp-bag b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#D4805C;color:#fff;font:800 12px/22px var(--ff);text-align:center;padding:0 5px}
+.cp-t{flex:1;text-align:left;font:700 16px var(--ff);line-height:1.1}
 .cp-t small{display:block;font:500 12px var(--ff);opacity:.85}
-.cp-total{font:800 17px var(--ff-d);background:rgba(0,0,0,.16);padding:10px 12px;border-radius:14px;font-variant-numeric:tabular-nums}
+.cp-total{font:800 17px var(--ff);background:rgba(0,0,0,.16);padding:10px 12px;border-radius:14px;font-variant-numeric:tabular-nums}
 .cartpill.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
 .cartpill.bump .cp-bag b{animation:pop .35s}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
 .fly{position:absolute;width:48px;height:48px;border-radius:50%;background-size:cover;background-position:center;z-index:280;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.3);border:3px solid #fff}
 
 /* toast */
-.toast{position:absolute;left:14px;right:14px;top:calc(var(--sb) + 6px);z-index:260;background:#1F1824;color:#fff;border-radius:18px;padding:10px 10px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);
+.toast{position:absolute;left:14px;right:14px;top:calc(var(--sb) + 6px);z-index:260;background:#2C2720;color:#FCFAF3;border-radius:18px;padding:10px 10px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);
   transform:translateY(calc(-100% - 90px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .25s,visibility 0s .45s}
-[data-dark="1"] .toast{background:#F6F1F8;color:#1B1420}
+[data-dark="1"] .toast{background:#F5F0E3;color:#332D27}
 .toast.show{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s}
 .toast img{width:40px;height:40px;border-radius:12px;object-fit:cover}
-.toast .ok{width:40px;height:40px;border-radius:12px;background:var(--ok);display:grid;place-items:center;color:#fff}
+.toast .ok{width:40px;height:40px;border-radius:12px;background:#6E7F34;display:grid;place-items:center;color:#fff}
 .toast span{flex:1;font:600 14px/1.3 var(--ff)}
 .toast span small{display:block;opacity:.7;font-weight:500;font-size:12px}
-.toast button{font:700 13px var(--ff-d);color:#FF7CBC;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1)}
-[data-dark="1"] .toast button{color:var(--brand-deep);background:rgba(0,0,0,.06)}
+.toast button{font:700 13px var(--ff);color:#F0B395;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1)}
+[data-dark="1"] .toast button{color:#434C1B;background:rgba(0,0,0,.06)}
 
 /* splash */
-.splash{position:absolute;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2A0418;transition:opacity .5s,transform .6s}
+.splash{position:absolute;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E200F;transition:opacity .5s,transform .6s}
 .splash>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.8)}
-.splash::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgba(230,0,122,.55),rgba(40,4,26,.92) 70%);z-index:1}
+.splash::before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgba(67,76,27,.55),rgba(30,32,15,.94) 72%);z-index:1}
 .splash>*{position:relative;z-index:2}
-.splash .lg{background:#fff;border-radius:30px;padding:22px 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:rise .8s cubic-bezier(.2,1.3,.4,1) both}
-.splash .lg img{width:210px}
+.splash .lg{background:#FCFAF3;border-radius:30px;padding:20px 34px 24px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:rise .8s cubic-bezier(.2,1.3,.4,1) both}
+.splash .lg .wm{font-size:84px;color:#434C1B;display:block}
+.splash .lg small{display:block;font:700 11px var(--ff);letter-spacing:.2em;text-transform:uppercase;color:#D4805C;margin-top:6px}
 .splash h2{color:#fff;font-size:26px;font-weight:800;margin-top:26px;animation:rise .8s .12s both}
 .splash p{color:rgba(255,255,255,.8);margin-top:6px;animation:rise .8s .2s both}
 .splash .load{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:30px;overflow:hidden}
@@ -326,7 +337,7 @@ h1,h2,h3,h4{font-family:var(--ff-d);letter-spacing:-.01em;line-height:1.15}
 .opt-l{flex:1;font-weight:600}
 .opt-l small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 .opt-r{font:600 13px var(--ff);color:var(--muted)}
-.tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:all .2s;color:#fff}
+.tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:all .2s;color:var(--brand-ink)}
 .tick.sq{border-radius:8px}
 .tick .i{width:14px;height:14px;stroke-width:3.2;opacity:0;transform:scale(.4);transition:all .2s}
 .opt.on .tick{background:var(--brand);border-color:var(--brand)}
@@ -371,12 +382,12 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .pick{padding:14px}
 .pick-h{display:flex;gap:12px;align-items:center}
 .pick-h .pin{width:42px;height:42px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
-.pick-h b{font:700 15px var(--ff-d);display:block}
+.pick-h b{font:700 15px var(--ff);display:block}
 .pick-h span{font-size:12.5px;color:var(--muted)}
 .slots{display:flex;gap:8px;overflow-x:auto;margin:12px -14px 0;padding:0 14px;scrollbar-width:none}
 .slots::-webkit-scrollbar{display:none}
 .slot{flex:none;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;text-align:left;min-width:92px;transition:all .2s}
-.slot b{display:block;font:700 14px var(--ff-d)}
+.slot b{display:block;font:700 14px var(--ff)}
 .slot small{font-size:11.5px;color:var(--muted)}
 .slot.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
 .slot.on b,.slot.on small{color:var(--brand)}
@@ -389,9 +400,9 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .line+.line{border-top:1px solid var(--line)}
 .line>img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
 .line-m{flex:1;min-width:0}
-.line-m b{font:700 15px var(--ff-d);display:block}
+.line-m b{font:700 15px var(--ff);display:block}
 .line-m small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
-.line-m .lp{font:800 15px var(--ff-d);margin-top:4px;display:block;font-variant-numeric:tabular-nums}
+.line-m .lp{font:800 15px var(--ff);margin-top:4px;display:block;font-variant-numeric:tabular-nums}
 .line .stepper{height:38px;border-radius:12px}
 .line .stepper button{width:34px;height:38px}
 .line .stepper .i{width:17px;height:17px}
@@ -400,14 +411,14 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .ups img{width:100%;height:78px;border-radius:13px;object-fit:cover}
 .ups b{display:block;font:600 13px var(--ff);margin:6px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ups-f{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 2px 4px}
-.ups-f span{font:800 14px var(--ff-d)}
+.ups-f span{font:800 14px var(--ff)}
 .ups .plus{width:32px;height:32px;border-radius:11px}
 .ups .plus .i{width:18px;height:18px}
 .ups .stepper{height:32px;border-radius:11px}
 .ups .stepper button{width:26px;height:32px}
 .ups .stepper b{min-width:12px;font-size:13px}
 .ups .stepper .i{width:15px;height:15px}
-.hblock{font:700 16px var(--ff-d);margin:22px 16px 10px}
+.hblock{font:700 16px var(--ff);margin:22px 16px 10px}
 .toggle{display:flex;align-items:center;gap:12px;padding:14px;width:100%;text-align:left}
 .toggle .tt{flex:1}
 .toggle .tt b{display:block;font:600 14.5px var(--ff)}
@@ -419,11 +430,11 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .totals{padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
 .totals div{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums}
 .totals .free{color:var(--ok);font-weight:700}
-.totals .tot{color:var(--text);font:800 20px var(--ff-d);padding-top:10px;border-top:1px dashed var(--line);margin-top:4px}
+.totals .tot{color:var(--text);font:800 20px var(--ff);padding-top:10px;border-top:1px dashed var(--line);margin-top:4px}
 
 /* ---------- checkout ---------- */
 .sum-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;width:100%;text-align:left}
-.sum-h b{font:700 15px var(--ff-d)}
+.sum-h b{font:700 15px var(--ff)}
 .sum-h span{font-size:12.5px;color:var(--muted);display:block}
 .sum-h .i{transition:transform .25s;color:var(--muted)}
 .sum.open .sum-h .i{transform:rotate(90deg)}
@@ -435,18 +446,18 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .infos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 14px}
 .info{padding:12px 14px}
 .info small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
-.info b{font:700 15px var(--ff-d)}
+.info b{font:700 15px var(--ff)}
 .pays{display:flex;flex-direction:column;gap:10px;margin:0 16px}
 .pay{padding:14px;display:flex;flex-direction:column;gap:12px;text-align:left;width:100%;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:all .2s}
 .pay.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand),var(--shadow)}
 .pay-r{display:flex;align-items:center;gap:12px;width:100%}
-.plogo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 14px var(--ff-d);color:#fff;flex:none}
+.plogo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 14px var(--ff);color:#fff;flex:none}
 .plogo.yape{background:#742284;font-style:italic;letter-spacing:-.02em}
 .plogo.plin{background:linear-gradient(135deg,#00C6C3,#2C6BD6);letter-spacing:-.02em}
 .plogo.card{background:var(--blue-soft);color:var(--blue)}
 .plogo.cash{background:var(--ok-soft);color:var(--ok)}
 .pay-t{flex:1}
-.pay-t b{display:block;font:700 15px var(--ff-d)}
+.pay-t b{display:block;font:700 15px var(--ff)}
 .pay-t small{font-size:12.5px;color:var(--muted)}
 .pay .tick{margin-left:auto}
 .pay.on .tick{background:var(--brand);border-color:var(--brand)}
@@ -463,10 +474,10 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 
 /* ---------- success ---------- */
 .succ-top{padding:calc(var(--sb) + 26px) 16px 10px;text-align:center}
-.okc{width:98px;height:98px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#27C0F5,#0B64D0);display:grid;place-items:center;box-shadow:0 20px 40px -14px #0B64D0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;position:relative}
+.okc{width:98px;height:98px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#7F8F3C,#434C1B);display:grid;place-items:center;box-shadow:0 20px 40px -14px #434C1B;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;position:relative}
 .okc svg{width:52px;height:52px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .okc path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .35s forwards}
-.okc::before,.okc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #27C0F5;opacity:0;animation:ring 1.2s .3s ease-out}
+.okc::before,.okc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #D4805C;opacity:0;animation:ring 1.2s .3s ease-out}
 .okc::after{animation-delay:.5s;border-color:var(--brand)}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes ring{0%{opacity:.8;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}
@@ -485,12 +496,12 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .tl .dotc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);flex:none;transition:all .35s}
 .tl .dotc .i{width:17px;height:17px}
 .tl.done .dotc{background:var(--ok);color:#fff}
-.tl.now .dotc{background:var(--brand);color:#fff;box-shadow:0 0 0 6px var(--brand-soft);animation:beat 1.2s infinite}
+.tl.now .dotc{background:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 6px var(--brand-soft);animation:beat 1.2s infinite}
 @keyframes beat{50%{box-shadow:0 0 0 10px transparent}}
-.tl b{display:block;font:700 15px var(--ff-d)}
+.tl b{display:block;font:700 15px var(--ff)}
 .tl small{color:var(--muted);font-size:12.5px}
 .tl.wait b{color:var(--muted)}
-.ready{background:linear-gradient(135deg,var(--ok),#0A7A39);color:#fff;border:0}
+.ready{background:linear-gradient(135deg,#5E6E2A,#2D3319);color:#fff;border:0}
 .ready .code b,.ready .code small,.ready .code span{color:#fff}
 
 /* ---------- search ---------- */
@@ -502,9 +513,9 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .srow img{width:70px;height:70px;border-radius:16px;object-fit:cover;flex:none}
 .srow.out img{filter:grayscale(1);opacity:.7}
 .srow .sm{flex:1;min-width:0}
-.srow .sm b{display:block;font:700 15px var(--ff-d)}
+.srow .sm b{display:block;font:700 15px var(--ff)}
 .srow .sm small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.srow .sm .p{font:800 15px var(--ff-d);margin-top:3px;display:block}
+.srow .sm .p{font:800 15px var(--ff);margin-top:3px;display:block}
 .slabel{font:700 12px var(--ff);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:18px 16px 8px}
 
 /* ---------- side panel ---------- */
@@ -520,7 +531,7 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .jump button b{font:800 16px var(--ff-d);color:var(--brand)}
 .jump button:hover{background:var(--brand-soft)}
 .timer{display:flex;align-items:center;gap:16px}
-.timer .tv{font:800 40px var(--ff-d);font-variant-numeric:tabular-nums;min-width:120px}
+.timer .tv{font:800 40px var(--ff);font-variant-numeric:tabular-nums;min-width:120px}
 .timer .tv.good{color:var(--ok)}
 .timer p{font-size:13.5px;color:var(--muted)}
 .row2{display:flex;gap:10px;margin-top:0}
@@ -528,7 +539,7 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 .resetb{border-radius:14px;background:var(--surface-2);padding:0 16px;font:600 14px var(--ff);display:inline-flex;align-items:center;gap:6px}
 .micro{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
 .micro li{display:flex;gap:10px}
-.micro li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:800 12px var(--ff-d)}
+.micro li i{font-style:normal;flex:none;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:800 12px var(--ff)}
 .micro b{font-weight:700}
 .micro span{color:var(--muted)}
 .names{display:flex;flex-direction:column;gap:8px}
@@ -579,7 +590,7 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 
       <button class="cartpill" id="cartpill" data-act="cart" aria-label="Ver carrito">
         <span class="cp-bag"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><b id="cp-count">0</b></span>
-        <span class="cp-t">Ver mi pedido<small id="cp-sub">Recoge en ~12 min</small></span>
+        <span class="cp-t">Ver mi pedido<small id="cp-sub">Listo en ~6 min</small></span>
         <span class="cp-total" id="cp-total">S/ 0.00</span>
       </button>
 
@@ -592,12 +603,12 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
       <div class="splash" id="splash">
-        <img src="img/campus-pucp.jpg" alt="">
-        <div class="lg"><img src="img/logo.png" alt="LUCET"></div>
-        <h2>Pide LUCET</h2>
-        <p>Tu comedor, en tu bolsillo</p>
+        <img src="img/local-abba.jpg" alt="">
+        <div class="lg"><span class="wm">Abba</span><small>Café con propósito</small></div>
+        <h2>Más que una cafetería,<br>un refugio</h2>
+        <p>Pide desde tu mesa, sin hacer cola</p>
         <div class="load"><i></i></div>
-        <small>Campus PUCP · San Miguel</small>
+        <small>Pueblo Libre · Lima</small>
       </div>
       <div class="homebar"></div>
     </div>
@@ -605,8 +616,8 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
 
   <aside class="panel" aria-label="Guía del demo">
     <span class="kick2">DEMO NAVEGABLE · CARTA DIGITAL</span>
-    <h1>Pide <span>LUCET</span></h1>
-    <p class="lead">Carta digital + pedidos para recoger en el comedor LUCET del campus PUCP. Todo es tocable: agrega, personaliza, paga y sigue tu pedido.</p>
+    <h1><span class="wm" style="font-size:56px">Abba</span> en tu mesa</h1>
+    <p class="lead">Carta digital + pedidos desde la mesa (QR) o para llevar en Abba, café con propósito en Pueblo Libre. Todo es tocable: agrega, personaliza, paga y sigue tu pedido.</p>
 
     <div class="pbox">
       <h3>Reto: pide en menos de 30 s</h3>
@@ -640,31 +651,31 @@ textarea::placeholder,input::placeholder{color:var(--muted)}
         <li><i>1</i><div><b>“+” rápido.</b> <span>La foto vuela al carrito, el botón se vuelve contador y el celular vibra 10 ms.</span></div></li>
         <li><i>2</i><div><b>Carrito flotante.</b> <span>Siempre muestra cantidad y total; rebota cuando llega un producto.</span></div></li>
         <li><i>3</i><div><b>Toast con “Deshacer”.</b> <span>Confirma sin interrumpir y deja corregir un toque equivocado.</span></div></li>
-        <li><i>4</i><div><b>Opciones guiadas.</b> <span>El botón dice qué falta (“Elige tu segundo”) y el precio se recalcula en vivo.</span></div></li>
-        <li><i>5</i><div><b>Disponibilidad real.</b> <span>Disponible · Quedan pocos · Agotado (se ve gris y no se puede agregar).</span></div></li>
-        <li><i>6</i><div><b>Pide de nuevo.</b> <span>Repite tu último pedido en un toque: el camino más corto en hora pico.</span></div></li>
-        <li><i>7</i><div><b>Hora pico.</b> <span>Tiempo de espera visible y horarios de recojo para evitar la cola.</span></div></li>
-        <li><i>8</i><div><b>Seguimiento.</b> <span>Recibido → En preparación → Listo, con aviso y código para el mostrador.</span></div></li>
+        <li><i>4</i><div><b>Opciones guiadas.</b> <span>El botón dice qué falta (“Elige tu sabor”) y el precio se recalcula en vivo (ej. “Agrándalo +S/ 2”).</span></div></li>
+        <li><i>5</i><div><b>Disponibilidad real.</b> <span>Disponible · Quedan pocos · Agotado: los postres del día se ven grises cuando se acaban.</span></div></li>
+        <li><i>6</i><div><b>Pide de nuevo.</b> <span>Tu café de siempre en un toque: el camino más corto para el cliente frecuente.</span></div></li>
+        <li><i>7</i><div><b>Pide desde la mesa.</b> <span>El QR de cada mesa la asigna sola: nadie hace cola en la barra y el pedido llega a la mesa correcta.</span></div></li>
+        <li><i>8</i><div><b>Seguimiento.</b> <span>Recibido → En preparación → Listo, con aviso. Te lo llevan a la mesa o lo recoges con tu código.</span></div></li>
       </ul>
     </div>
 
     <div class="pbox">
       <h3>Nombre de la app</h3>
       <div class="names">
-        <div class="name top"><b>Pide LUCET</b><span>Recomendado: verbo + marca, dice qué hace</span></div>
-        <div class="name"><b>LUCET Ya</b><span>Corto, rima con la rapidez</span></div>
-        <div class="name"><b>Mi LUCET</b><span>Cercano, bueno para fidelización</span></div>
-        <div class="name"><b>LUCET ✓</b><span>Juega con el check del logo</span></div>
+        <div class="name top"><b>Abba en tu mesa</b><span>Recomendado: dice qué hace (pedir desde la mesa)</span></div>
+        <div class="name"><b>Pide Abba</b><span>Verbo + marca, corto y directo</span></div>
+        <div class="name"><b>Mi Abba</b><span>Cercano, ideal para fidelización</span></div>
+        <div class="name"><b>Abba Refugio</b><span>Conecta con “más que una cafetería, un refugio”</span></div>
       </div>
     </div>
 
     <div class="pbox">
-      <h3>Paleta (tomada del logo)</h3>
+      <h3>Paleta (tomada de su web)</h3>
       <div class="sw4">
-        <div><i style="background:#E6007A"></i><span><b>Magenta</b>#E6007A</span></div>
-        <div><i style="background:linear-gradient(135deg,#27C0F5,#0B64D0)"></i><span><b>Azul check</b>#1479E0</span></div>
-        <div><i style="background:#FF9F1C"></i><span><b>Ámbar</b>#FF9F1C</span></div>
-        <div><i style="background:#F7F5F8"></i><span><b>Fondo</b>#F7F5F8</span></div>
+        <div><i style="background:#434C1B"></i><span><b>Oliva</b>#434C1B</span></div>
+        <div><i style="background:#D4805C"></i><span><b>Terracota</b>#D4805C</span></div>
+        <div><i style="background:#332D27"></i><span><b>Café</b>#332D27</span></div>
+        <div><i style="background:#FCFAF3"></i><span><b>Crema</b>#FCFAF3</span></div>
       </div>
     </div>
   </aside>
@@ -700,102 +711,93 @@ const ICONS = {
   tray:'<path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 8V6M10 6h4"/>', box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   chef:'<path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 6a4 4 0 1 1 1 8v6H7z"/><path d="M7 17h10"/>',
-  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', fork:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2 1-3 4-3 8h3"/>'
+  home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>', cup:'<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2"/>', table:'<path d="M3 9h18M5 9v11M19 9v11M7 9l1-4h8l1 4"/>', fork:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2 1-3 4-3 8h3"/>'
 };
 const I = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const CATS = [
-  {id:'menu', name:'Menú del día', img:'arroz-con-pollo', blurb:'Entrada + segundo + refresco, como en casa'},
-  {id:'carta', name:'A la carta', img:'ceviche', blurb:'Criollo, a la parrilla y al wok'},
-  {id:'sanguches', name:'Sanguches', img:'sanguche-triple', blurb:'Para comer entre clase y clase'},
-  {id:'bebidas', name:'Bebidas', img:'limonada', blurb:'Heladitas o calientitas'},
-  {id:'postres', name:'Postres', img:'tiramisu', blurb:'Porque sobreviviste al parcial'},
-  {id:'combos', name:'Combos', img:'combo-burger', blurb:'Más rico, más barato'},
+  {id:'cafe', name:'Café', img:'cappuccino', blurb:'Espresso, latte y más · Agrándalo por S/ 2'},
+  {id:'frio', name:'Café frío', img:'iced-latte', blurb:'Iced y cold brew para la tarde'},
+  {id:'matcha', name:'Matcha', img:'matcha-latte', blurb:'Caliente, helado o con fruta'},
+  {id:'frappes', name:'Frappés y smoothies', img:'frappe-oreo', blurb:'Smoothies endulzados solo con plátano'},
+  {id:'sincafe', name:'Sin café', img:'fresa-iced-tea', blurb:'Infusiones, iced tea, jugos y gaseosas'},
+  {id:'brunch', name:'Brunch', img:'full-pollo', blurb:'Ciabatta de masa madre, hecha en casa'},
+  {id:'postres', name:'Postres', img:'cheesecake-frutos-rojos', blurb:'Repostería de la casa, del día'},
 ];
 
 const o = (id, label, d = 0, extra = {}) => ({id, label, d, ...extra});
-const ENTRADAS = [o('zapallo','Crema de zapallo',0,{img:'crema-zapallo'}), o('sopa','Sopa criolla',0,{img:'sopa-criolla'}), o('ensalada','Ensalada fresca',0,{img:'ensalada-fresca'})];
-const REFRESCO = {id:'refresco', title:'Refresco', type:'one', style:'chips', req:true, def:'chicha', opts:[o('chicha','Chicha morada'), o('limonada','Limonada'), o('maracuya','Maracuyá')]};
 const G = {
-  size:{id:'size', title:'Tamaño', type:'one', style:'list', def:'reg', opts:[o('reg','Regular'), o('big','Grande',4,{sub:'Para después de 3 horas de laboratorio'})]},
-  side:{id:'side', title:'Acompañamiento', type:'one', style:'list', def:'arroz', opts:[o('arroz','Arroz blanco'), o('papas','Papas fritas'), o('yuca','Yuquitas fritas',1), o('ensalada','Ensalada fresca')]},
-  aji:{id:'aji', title:'Nivel de ají', type:'one', style:'aji', def:'suave', opts:[o('no','Sin ají',0,{lv:0}), o('suave','Suave',0,{lv:1}), o('pica','Picante',0,{lv:2}), o('fuego','Bien picante',0,{lv:3})]},
-  extraPlato:{id:'extra', title:'Personaliza', type:'many', style:'list', def:[], opts:[o('sincebolla','Sin cebolla'), o('huevo','Huevo frito',1.5), o('arroz2','Porción extra de arroz',2), o('palta','Palta',2.5)]},
-  extraCeviche:{id:'extra', title:'Personaliza', type:'many', style:'list', def:[], opts:[o('sincebolla','Sin cebolla'), o('cancha','Cancha extra'), o('camote','Camote extra',1.5), o('leche','Vasito de leche de tigre',4)]},
-  pan:{id:'pan', title:'Pan', type:'one', style:'chips', def:'frances', opts:[o('frances','Francés'), o('ciabatta','Ciabatta',1), o('integral','Integral')]},
-  cremas:{id:'cremas', title:'Cremas', sub:'Elige las que quieras', type:'many', style:'chips', def:['mayo'], opts:[o('mayo','Mayonesa'), o('ketchup','Kétchup'), o('mostaza','Mostaza'), o('aji','Ají de la casa'), o('golf','Golf'), o('tartara','Tártara')]},
-  extraSang:{id:'extra', title:'Personaliza', type:'many', style:'list', def:[], opts:[o('sincebolla','Sin cebolla'), o('queso','Queso extra',1.5), o('papas','Agrégale papas fritas',3)]},
-  vaso:{id:'vaso', title:'Tamaño', type:'one', style:'chips', def:'12', opts:[o('12','Vaso 12 oz'), o('16','Vaso 16 oz',1.5)]},
-  azucar:{id:'azucar', title:'Dulce', type:'one', style:'chips', def:'normal', opts:[o('sin','Sin azúcar'), o('poca','Poquita'), o('normal','Normal')]},
-  temp:{id:'temp', title:'Temperatura', type:'one', style:'chips', def:'helada', opts:[o('helada','Bien helada'), o('tiempo','Al tiempo')]},
-  leche:{id:'leche', title:'Leche', type:'one', style:'chips', def:'entera', opts:[o('entera','Entera'), o('deslac','Deslactosada'), o('avena','De avena',1.5)]},
-  sabor:{id:'sabor', title:'Sabor', type:'one', style:'chips', def:'surtido', opts:[o('papaya','Papaya'), o('pina','Piña'), o('fresa','Fresa'), o('surtido','Surtido')]},
-  bebida:{id:'bebida', title:'Bebida', type:'one', style:'chips', def:'inca', opts:[o('inca','Inca Kola 500 ml'), o('coca','Coca-Cola 500 ml'), o('chicha','Chicha morada'), o('agua','Agua sin gas')]},
-  papas:{id:'papas', title:'Papas', type:'one', style:'list', def:'reg', opts:[o('reg','Regulares'), o('xl','Agrándalas',2.5,{sub:'50% más papas'})]},
-};
-const menuGroups = kind => {
-  const seg = {
-    u:[o('arrozpollo','Arroz con pollo',0,{img:'arroz-con-pollo'}), o('estofado','Estofado de pollo',0,{img:'estofado-pollo'}), o('tallarines','Tallarines rojos',0,{img:'tallarines-rojos'}), o('plancha','Pollo a la plancha',2,{img:'pollo-plancha'})],
-    e:[o('parrilla','Pollo a la parrilla',0,{img:'pollo-parrilla'}), o('chuleta','Chuleta a la parrilla',0,{img:'chuleta'}), o('churrasco','Churrasco',3,{img:'churrasco'}), o('salteado','Salteado de verduras',0,{img:'salteado-verduras'})],
-    v:[o('bowl','Bowl de quinua',0,{img:'bowl-saludable'}), o('salteado','Salteado de verduras',0,{img:'salteado-verduras'}), o('ensq','Ensalada de quinua',0,{img:'ensalada-quinua'})],
-  }[kind];
-  const entradas = kind === 'v' ? ENTRADAS.filter(x => x.id !== 'sopa') : ENTRADAS;
-  const g = [
-    {id:'entrada', title:'Entrada', type:'one', style:'cards', req:true, def:null, opts:entradas},
-    {id:'segundo', title:'Segundo', type:'one', style:'cards', req:true, def:null, opts:seg},
-    REFRESCO,
-  ];
-  if (kind === 'e') g.push({id:'postre', title:'Postre', type:'one', style:'cards', req:true, def:null, opts:[o('panna','Panna cotta',0,{img:'panna-cotta'}), o('mousse','Mousse de chocolate',0,{img:'mousse-chocolate'}), o('tira','Tiramisú',1.5,{img:'tiramisu'})]});
-  return g;
+  agranda:{id:'size', title:'Tamaño', type:'one', style:'list', def:'reg', opts:[o('reg','Regular'), o('big','Agrándalo',2,{sub:'Más café para la conversación larga'})]},
+  leche:{id:'leche', title:'Leche', type:'one', style:'chips', def:'entera', opts:[o('entera','Entera'), o('deslac','Deslactosada'), o('sin','Sin leche')]},
+  lecheM:{id:'leche', title:'Leche', type:'one', style:'chips', def:'entera', opts:[o('entera','Entera'), o('deslac','Deslactosada')]},
+  azucar:{id:'azucar', title:'Dulce', type:'one', style:'chips', def:'normal', opts:[o('sin','Sin azúcar'), o('poca','Poquita'), o('normal','Normal'), o('stevia','Stevia')]},
+  hielo:{id:'hielo', title:'Hielo', type:'one', style:'chips', def:'normal', opts:[o('poco','Poco hielo'), o('normal','Normal'), o('extra','Extra hielo')]},
+  temp:{id:'temp', title:'Temperatura', type:'one', style:'chips', def:'caliente', opts:[o('caliente','Bien caliente'), o('tibio','Tibio')]},
+  coldbrew:{id:'sabor', title:'Sabor', type:'one', style:'chips', req:true, def:null, opts:[o('naranja','Naranja'), o('fresa','Fresa'), o('mango','Mango')]},
+  infusion:{id:'sabor', title:'Elige tu infusión', type:'one', style:'list', req:true, def:null, opts:[o('negro','Té negro'), o('frutos','Frutos rojos'), o('caramelo','Caramelo'), o('manzanilla','Manzanilla'), o('anis','Anís')]},
+  gaseosa:{id:'bebida', title:'Bebida', type:'one', style:'chips', req:true, def:null, opts:[o('inca','Inca Kola'), o('coca','Coca-Cola'), o('agua','Agua')]},
+  matchaFruta:{id:'sabor', title:'Fruta', type:'one', style:'chips', req:true, def:null, opts:[o('mango','Mango'), o('fresa','Fresa')]},
+  frappe:{id:'sabor', title:'Sabor', type:'one', style:'list', req:true, def:null, opts:[o('fresa','Fresa'), o('choco','Chocolate'), o('mocca','Mocca',1), o('caramelo','Caramelo',1), o('nutella','Nutella',2,{sub:'El más pedido de los viernes'})]},
+  smoothie:{id:'sabor', title:'Sabor', sub:'Endulzado solo con plátano', type:'one', style:'list', req:true, def:null, opts:[o('frutos','Frutos rojos'), o('mango','Mango'), o('lucuma','Lúcuma'), o('chirimoya','Chirimoya',1)]},
+  jugo:{id:'fruta', title:'Fruta', type:'one', style:'chips', req:true, def:null, opts:[o('naranja','Naranja'), o('papaya','Papaya',1), o('mango','Mango',1), o('fresa','Fresa',1)]},
+  conLeche:{id:'base', title:'Base', type:'one', style:'list', def:'agua', opts:[o('agua','Solo fruta'), o('leche','Con leche',2)]},
+  ciabatta:{id:'extra', title:'Personaliza', type:'many', style:'list', def:[], opts:[o('sinens','Sin ensalada'), o('salsa','Salsas aparte'), o('tostada','Bien tostada'), o('mitad','Cortada en mitades')]},
+  postre:{id:'servir', title:'¿Cómo lo sirvo?', type:'one', style:'chips', def:'plato', opts:[o('plato','En plato'), o('caja','En cajita para llevar')]},
 };
 
 const P = {};
 const PRODUCTS = [
-  {id:'m1', cat:'menu', name:'Menú universitario', price:9.90, img:'arroz-con-pollo', desc:'Entrada + segundo + refresco. El de siempre, bien servido y calientito.', tags:['popular'], left:18, mins:8, rating:4.8, orders:412, groups:menuGroups('u')},
-  {id:'m2', cat:'menu', name:'Menú ejecutivo', price:12.90, img:'pollo-parrilla', desc:'Entrada, segundo a la parrilla, refresco y postre. Para celebrar que aprobaste.', tags:['popular'], mins:10, rating:4.9, orders:268, groups:menuGroups('e')},
-  {id:'m3', cat:'menu', name:'Menú veggie', price:10.90, img:'bowl-saludable', desc:'Entrada + bowl de quinua o salteado de verduras + refresco.', tags:['nuevo','veg'], mins:8, rating:4.7, orders:96, groups:menuGroups('v')},
-  {id:'c1', cat:'carta', name:'Ceviche clásico', price:22.90, img:'ceviche', desc:'Pesca del día, leche de tigre, camote, choclo y cancha serrana.', tags:['popular'], mins:12, rating:4.9, orders:305, groups:[G.size, G.aji, G.extraCeviche]},
-  {id:'c2', cat:'carta', name:'Arroz chaufa de pollo', price:15.90, img:'arroz-chaufa', desc:'Al wok, con tortilla de huevo, cebollita china y sillao.', tags:['popular'], mins:10, rating:4.8, orders:287, groups:[G.size, G.aji, G.extraPlato]},
-  {id:'c3', cat:'carta', name:'Tallarín saltado', price:17.90, img:'tallarin-saltado', desc:'Fideos al wok con pollo, verduras crocantes y sillao.', tags:[], mins:12, rating:4.7, orders:140, groups:[G.size, G.aji, G.extraPlato]},
-  {id:'c4', cat:'carta', name:'Tallarines rojos con pollo', price:14.90, img:'tallarines-rojos', desc:'Salsa de tomate casera, parmesano y pollo al horno.', tags:[], mins:10, rating:4.6, orders:122, groups:[G.size, G.extraPlato]},
-  {id:'c5', cat:'carta', name:'Pollo a la plancha', price:16.90, img:'pollo-plancha', desc:'Pechuga jugosa con verduras salteadas y tu acompañamiento.', tags:[], mins:12, rating:4.7, orders:133, groups:[G.side, G.aji, G.extraPlato]},
-  {id:'c6', cat:'carta', name:'Chuleta a la parrilla', price:19.90, img:'chuleta', desc:'Chuleta de cerdo con manzana caramelizada y ensalada.', tags:['nuevo'], mins:14, rating:4.8, orders:58, groups:[G.side, G.aji, G.extraPlato]},
-  {id:'c7', cat:'carta', name:'Churrasco con papas', price:24.90, img:'churrasco', desc:'Corte de res a la parrilla, papas fritas y chimichurri.', tags:[], left:5, mins:15, rating:4.8, orders:74, groups:[G.side, G.aji, G.extraPlato]},
-  {id:'c8', cat:'carta', name:'Costillas BBQ', price:26.90, img:'costillas-bbq', desc:'Costillas de cerdo glaseadas con ensalada fresca.', tags:[], out:true, mins:15, rating:4.9, orders:66, groups:[G.side]},
-  {id:'c9', cat:'carta', name:'Salteado de verduras', price:15.90, img:'salteado-verduras', desc:'Tofu, verduras de estación al wok y albahaca fresca.', tags:['nuevo','veg'], mins:10, rating:4.6, orders:47, groups:[G.side, G.aji]},
-  {id:'s1', cat:'sanguches', name:'Triple clásico', price:7.50, img:'sanguche-triple', desc:'Palta, tomate y huevo en pan de molde. Un clásico que nunca falla.', tags:['popular','veg'], mins:4, rating:4.8, orders:356, groups:[G.cremas, G.extraSang]},
-  {id:'s2', cat:'sanguches', name:'Mixto a la plancha', price:6.50, img:'sanguche-mixto', desc:'Jamón y queso fundido, crocante por fuera.', tags:[], mins:5, rating:4.6, orders:210, groups:[G.cremas, G.extraSang]},
-  {id:'s3', cat:'sanguches', name:'Pan con chicharrón', price:11.90, img:'pan-chicharron', desc:'Chicharrón, camote frito y sarsa criolla en pan francés.', tags:['popular'], left:7, mins:6, rating:4.9, orders:298, groups:[G.pan, G.cremas, G.extraSang]},
-  {id:'s4', cat:'sanguches', name:'Hamburguesa LUCET', price:13.90, img:'hamburguesa-lucet', desc:'Carne de 150 g, cheddar, tocino y salsa de la casa.', tags:['nuevo'], mins:9, rating:4.8, orders:131, groups:[G.pan, G.cremas, G.extraSang]},
-  {id:'s5', cat:'sanguches', name:'Papas fritas crocantes', price:6.00, img:'papas-fritas', desc:'Porción de papas amarillas con tus cremas favoritas.', tags:['veg'], mins:5, rating:4.7, orders:188, groups:[G.cremas]},
-  {id:'b1', cat:'bebidas', name:'Limonada frozen', price:5.00, img:'limonada', desc:'Limón recién exprimido, hierbabuena y mucho hielo.', tags:['popular','veg'], mins:3, rating:4.9, orders:344, groups:[G.vaso, G.azucar]},
-  {id:'b2', cat:'bebidas', name:'Jugo de naranja', price:6.00, img:'jugo-naranja', desc:'Naranjas de Huando exprimidas al momento.', tags:['veg'], mins:3, rating:4.7, orders:120, groups:[G.vaso, G.azucar, G.temp]},
-  {id:'b3', cat:'bebidas', name:'Jugos del día', price:7.00, img:'jugos-surtidos', desc:'Papaya, piña, fresa o surtido. Recién hechos.', tags:['nuevo','veg'], mins:4, rating:4.7, orders:84, groups:[G.sabor, G.vaso, G.azucar]},
-  {id:'b4', cat:'bebidas', name:'Batido de fresa', price:8.00, img:'batido-fresa', desc:'Fresas, leche y un toque de vainilla.', tags:['veg'], mins:4, rating:4.6, orders:76, groups:[G.leche, G.azucar]},
-  {id:'b5', cat:'bebidas', name:'Capuccino', price:7.00, img:'capuccino', desc:'Café peruano de altura con leche cremosa. Combustible para la biblio.', tags:['popular','veg'], mins:3, rating:4.8, orders:233, groups:[G.leche, G.azucar]},
-  {id:'b6', cat:'bebidas', name:'Café americano', price:4.50, img:'cafe-americano', desc:'Pasado al momento. Simple y efectivo.', tags:['veg'], mins:2, rating:4.6, orders:190, groups:[G.azucar]},
-  {id:'p1', cat:'postres', name:'Tiramisú', price:8.50, img:'tiramisu', desc:'Bizcocho con café, crema de mascarpone y cacao.', tags:['popular','veg'], mins:1, rating:4.9, orders:172, groups:[]},
-  {id:'p2', cat:'postres', name:'Panna cotta de fresa', price:6.50, img:'panna-cotta', desc:'Cremosa, con coulis de fresas frescas.', tags:['veg'], mins:1, rating:4.7, orders:95, groups:[]},
-  {id:'p3', cat:'postres', name:'Mousse de chocolate', price:7.00, img:'mousse-chocolate', desc:'Chocolate bitter, galleta triturada y crema.', tags:['nuevo','veg'], left:4, mins:1, rating:4.8, orders:61, groups:[]},
-  {id:'p4', cat:'postres', name:'Donas glaseadas', price:4.50, img:'donas', desc:'Glaseado de chocolate y chispas de colores.', tags:['veg'], out:true, mins:1, rating:4.5, orders:150, groups:[]},
-  {id:'k1', cat:'combos', name:'Combo Burger', price:18.90, img:'combo-burger', desc:'Hamburguesa LUCET + papas + bebida. El favorito del viernes.', tags:['popular'], mins:10, rating:4.8, orders:221, groups:[G.bebida, G.papas, G.cremas]},
-  {id:'k2', cat:'combos', name:'Combo Crispy', price:16.90, img:'combo-crispy', desc:'Tiras de pollo crispy, papas y bebida.', tags:[], mins:10, rating:4.7, orders:143, groups:[G.bebida, G.papas, G.cremas]},
-  {id:'k3', cat:'combos', name:'Combo Broaster', price:17.90, img:'combo-broaster', desc:'2 presas de pollo broaster, papas y bebida.', tags:['popular'], left:9, mins:12, rating:4.8, orders:199, groups:[G.bebida, G.papas, G.cremas]},
-  {id:'k4', cat:'combos', name:'Combo Desayuno', price:9.90, img:'pancakes', desc:'Pancakes con miel + café americano. Hasta las 11 a.m.', tags:['nuevo'], mins:7, rating:4.7, orders:88, groups:[]},
+  {id:'c1', cat:'cafe', name:'Espresso', price:7, img:'espresso', desc:'Corto, intenso y con buena crema. Café peruano de altura.', tags:[], mins:3, rating:4.8, orders:96, groups:[G.agranda, G.azucar]},
+  {id:'c2', cat:'cafe', name:'Americano', price:8, img:'americano', desc:'Espresso alargado con agua caliente. Simple y honesto.', tags:[], mins:3, rating:4.7, orders:142, groups:[G.agranda, G.leche, G.azucar]},
+  {id:'c3', cat:'cafe', name:'Cappuccino', price:9, img:'cappuccino', desc:'Espresso, leche texturizada y espuma cremosa.', tags:['popular'], mins:4, rating:4.9, orders:238, groups:[G.agranda, G.lecheM, G.azucar, G.temp]},
+  {id:'c4', cat:'cafe', name:'Latte', price:10, img:'latte', desc:'Suave y sedoso, con latte art de la casa.', tags:['popular'], mins:4, rating:4.9, orders:211, groups:[G.agranda, G.lecheM, G.azucar, G.temp]},
+  {id:'c5', cat:'cafe', name:'Mocaccino', price:11, img:'mocaccino', desc:'Espresso, chocolate y leche cremosa. Postre en taza.', tags:[], mins:4, rating:4.8, orders:104, groups:[G.agranda, G.lecheM, G.azucar]},
+  {id:'c6', cat:'cafe', name:'Caramel latte', price:12, img:'caramel', desc:'Latte con salsa de caramelo de la casa.', tags:['nuevo'], mins:4, rating:4.8, orders:87, groups:[G.agranda, G.lecheM, G.azucar]},
+  {id:'f1', cat:'frio', name:'Iced latte', price:12, img:'iced-latte', desc:'Espresso sobre leche fría y hielo. Refrescante.', tags:['frio'], mins:3, rating:4.8, orders:164, groups:[G.lecheM, G.azucar, G.hielo]},
+  {id:'f2', cat:'frio', name:'Iced caramel', price:14, img:'iced-caramel', desc:'Iced latte con caramelo. El favorito de la tarde.', tags:['popular','frio'], mins:4, rating:4.9, orders:247, groups:[G.lecheM, G.azucar, G.hielo]},
+  {id:'f3', cat:'frio', name:'Iced mocha', price:15.50, img:'iced-mocha', desc:'Espresso, chocolate y leche fría sobre hielo.', tags:['frio'], left:6, mins:4, rating:4.8, orders:118, groups:[G.lecheM, G.azucar, G.hielo]},
+  {id:'f4', cat:'frio', name:'Cold brew frutal', price:14, img:'cold-brew', desc:'Café infusionado en frío por horas, con naranja, fresa o mango.', tags:['nuevo','frio'], mins:3, rating:4.7, orders:73, groups:[G.coldbrew, G.hielo]},
+  {id:'m1', cat:'matcha', name:'Matcha latte', price:14, img:'matcha-latte', desc:'Matcha ceremonial batido con leche cremosa.', tags:['popular'], mins:4, rating:4.9, orders:176, groups:[G.lecheM, G.azucar, G.temp]},
+  {id:'m2', cat:'matcha', name:'Iced matcha latte', price:17, img:'iced-matcha', desc:'Matcha sobre leche fría y hielo. Verde, fresco y suave.', tags:['frio'], mins:4, rating:4.8, orders:121, groups:[G.lecheM, G.azucar, G.hielo]},
+  {id:'m3', cat:'matcha', name:'Matcha frutal', price:18, img:'matcha-frutal', desc:'Iced matcha latte con puré de mango o fresa.', tags:['nuevo','frio'], mins:5, rating:4.8, orders:64, groups:[G.matchaFruta, G.lecheM, G.hielo]},
+  {id:'z1', cat:'frappes', name:'Frappé', price:17, img:'frappe', desc:'Bien helado, con crema batida. Fresa, chocolate, mocca, caramelo o Nutella.', tags:['popular','frio'], mins:5, rating:4.8, orders:152, groups:[G.frappe, G.lecheM]},
+  {id:'z2', cat:'frappes', name:'Frappé Oreo', price:18, img:'frappe-oreo', desc:'Galleta Oreo, leche, hielo y crema batida.', tags:['popular','frio'], mins:5, rating:4.9, orders:189, groups:[G.lecheM]},
+  {id:'z3', cat:'frappes', name:'Smoothie', price:16, img:'smoothie', desc:'Fruta de verdad, endulzado solo con plátano. Sin azúcar añadida.', tags:['frio'], mins:5, rating:4.8, orders:97, groups:[G.smoothie, G.lecheM]},
+  {id:'s1', cat:'sincafe', name:'Infusión', price:6, img:'infusion', desc:'Té negro, frutos rojos, caramelo, manzanilla o anís.', tags:[], mins:3, rating:4.7, orders:84, groups:[G.infusion, G.azucar]},
+  {id:'s2', cat:'sincafe', name:'Mango iced tea', price:12, img:'mango-iced-tea', desc:'Té helado con mango natural.', tags:['frio'], mins:3, rating:4.7, orders:66, groups:[G.azucar, G.hielo]},
+  {id:'s3', cat:'sincafe', name:'Fresa iced tea', price:12, img:'fresa-iced-tea', desc:'Té helado con fresas naturales.', tags:['frio'], mins:3, rating:4.8, orders:79, groups:[G.azucar, G.hielo]},
+  {id:'s4', cat:'sincafe', name:'Jugo natural', price:9, img:'jugo', desc:'Naranja, papaya, mango o fresa, hecho al momento.', tags:[], mins:4, rating:4.7, orders:91, groups:[G.jugo, G.conLeche, G.azucar]},
+  {id:'s5', cat:'sincafe', name:'Gaseosa o agua', price:7, img:'agua', desc:'Inca Kola, Coca-Cola o agua.', tags:[], mins:1, rating:4.5, orders:58, groups:[G.gaseosa]},
+  {id:'b1', cat:'brunch', name:'Full Pollo', price:25, img:'full-pollo', desc:'Filete de pollo, huevo, tocino, queso derretido, mayonesa y ensalada en ciabatta de masa madre.', tags:['popular'], mins:12, rating:4.9, orders:201, groups:[G.ciabatta]},
+  {id:'b2', cat:'brunch', name:'Full Carne', price:25, img:'full-carne', desc:'Cuadril en láminas, chimichurri y queso derretido.', tags:[], left:4, mins:12, rating:4.8, orders:112, groups:[G.ciabatta]},
+  {id:'b3', cat:'brunch', name:'Pollo BBQ', price:22, img:'pollo-bbq', desc:'Filete de pollo en salsa BBQ, queso derretido y ensalada.', tags:[], mins:10, rating:4.8, orders:98, groups:[G.ciabatta]},
+  {id:'b4', cat:'brunch', name:'Pollo & Palta', price:22, img:'pollo-palta', desc:'Filete de pollo y palta en láminas con aceite de especias.', tags:['popular'], mins:10, rating:4.8, orders:133, groups:[G.ciabatta]},
+  {id:'b5', cat:'brunch', name:'Champi-Queso', price:18, img:'champi-queso', desc:'Queso crema, queso derretido y champiñones salteados a la mantequilla y ajo.', tags:['veg'], mins:9, rating:4.7, orders:76, groups:[G.ciabatta]},
+  {id:'p1', cat:'postres', name:'Cheesecake de frutos rojos', price:16, img:'cheesecake-frutos-rojos', desc:'Cremoso, con salsa de frutos rojos.', tags:['popular'], mins:1, rating:4.9, orders:187, groups:[G.postre]},
+  {id:'p2', cat:'postres', name:'Cheesecake de pistacho y frambuesa', price:16, img:'cheesecake-pistacho', desc:'Namelaka de frambuesa y praliné de pistacho.', tags:['nuevo'], left:3, mins:1, rating:4.9, orders:94, groups:[G.postre]},
+  {id:'p3', cat:'postres', name:'Cheesecake de Nutella', price:16, img:'cheesecake-nutella', desc:'Mousse de chocolate y praliné de avellana.', tags:[], mins:1, rating:4.8, orders:102, groups:[G.postre]},
+  {id:'p4', cat:'postres', name:'Choco Frambuesa', price:16, img:'choco-frambuesa', desc:'Mousse de chocolate 60% y namelaka de frambuesa.', tags:[], mins:1, rating:4.8, orders:71, groups:[G.postre]},
+  {id:'p5', cat:'postres', name:'Cuchareable de chocolate', price:18, img:'cuchareable-chocolate', desc:'Chocolate intenso con namelaka de café.', tags:[], out:true, mins:1, rating:4.9, orders:88, groups:[G.postre]},
+  {id:'p6', cat:'postres', name:'Cuchareable Chocolúcuma', price:18, img:'chocolucuma', desc:'Chocolate y namelaka de lúcuma. Bien peruano.', tags:['nuevo'], mins:1, rating:4.8, orders:57, groups:[G.postre]},
+  {id:'p7', cat:'postres', name:'Brownie', price:10, img:'brownie', desc:'Al 60% de cacao, húmedo por dentro.', tags:['popular'], mins:1, rating:4.8, orders:164, groups:[G.postre]},
+  {id:'p8', cat:'postres', name:'Crema volteada', price:11, img:'crema-volteada', desc:'La de la abuela, con caramelo dorado.', tags:[], mins:1, rating:4.7, orders:69, groups:[G.postre]},
+  {id:'p9', cat:'postres', name:'Keke de arándanos y yogurt', price:6, img:'keke-arandanos', desc:'Esponjoso, con arándanos y yogurt. Perfecto con un americano.', tags:[], mins:1, rating:4.7, orders:110, groups:[G.postre]},
 ];
 PRODUCTS.forEach(p => P[p.id] = p);
-const POPULAR = ['m1','s1','b1','c1','s3','c2','k1'];
-const CHEAP = ['s2','s1','b1','m1','k4','p2','b6'];
+const POPULAR = ['f2','c3','b1','p1','m1','z2','c4'];
+const CHEAP = ['p9','c1','c2','c3','p7','s1','c4'];
+const BRUNCH = ['b1','b4','b3','b5'];
 const FILTERS = [
   {id:'popular', label:'Popular', icon:'flame', fn:p => p.tags.includes('popular')},
-  {id:'eco', label:'Económico', icon:'coin', fn:p => p.price <= 10},
+  {id:'eco', label:'Hasta S/ 10', icon:'coin', fn:p => p.price <= 10},
   {id:'nuevo', label:'Nuevo', icon:'sparkle', fn:p => p.tags.includes('nuevo')},
-  {id:'veg', label:'Veggie', icon:'leaf', fn:p => p.tags.includes('veg')},
+  {id:'frio', label:'Helado', icon:'snow', fn:p => p.tags.includes('frio')},
 ];
-const LAST_ORDER = [{pid:'s1', qty:1}, {pid:'b1', qty:1}];
+const LAST_ORDER = [{pid:'c3', qty:1}, {pid:'p7', qty:1}];
+const MESA = 4;
 
 /* ============ state ============ */
-const S = {cat:'menu', filters:new Set(), slot:'asap', mode:'aqui', cutlery:false, notes:'', pay:'yape', doc:'boleta', q:''};
+const S = {cat:'cafe', filters:new Set(), slot:'asap', mode:'mesa', cutlery:false, notes:'', pay:'yape', doc:'boleta', q:''};
 let cart = [], uid = 1, stack = ['home'], order = null, orderTimers = [];
 const D = {pid:null, sel:{}, qty:1, note:''};
 
@@ -820,27 +822,28 @@ const qtyOf = pid => cart.filter(l => l.pid === pid).reduce((a, l) => a + l.qty,
 const totals = () => {
   const sub = cart.reduce((a, l) => a + unitOf(P[l.pid], l.sel) * l.qty, 0);
   const count = cart.reduce((a, l) => a + l.qty, 0);
-  const tap = S.mode === 'llevar' && count ? 1 : 0;
+  const tap = S.mode === 'llevar' && count ? 1 : 0; // empaque para llevar
   return {sub, tap, total:sub + tap, count};
 };
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const fmtTime = d => d.toLocaleTimeString('es-PE', {hour:'numeric', minute:'2-digit'});
 const SLOTS = (() => {
-  const out = [{id:'asap', label:'Ya mismo', sub:'~12 min'}];
+  const out = [{id:'asap', label:'Ya mismo', sub:'~6 min'}];
   const t = new Date(Date.now() + 25 * 60000);
   t.setMinutes(Math.ceil(t.getMinutes() / 15) * 15, 0, 0);
   for (let i = 0; i < 4; i++) { const d = new Date(t.getTime() + i * 15 * 60000); out.push({id:'t' + i, label:fmtTime(d), sub:i === 0 ? 'Sin cola' : 'Programado'}); }
   return out;
 })();
-const slotLabel = () => { const s = SLOTS.find(x => x.id === S.slot); return s.id === 'asap' ? 'Ya mismo (~12 min)' : s.label; };
+const slotLabel = () => { const s = SLOTS.find(x => x.id === S.slot); return s.id === 'asap' ? 'Ya mismo (~6 min)' : s.label; };
+const modeLabel = () => S.mode === 'mesa' ? `Mesa ${MESA}` : 'Para llevar';
 
 function stockBadge(p) {
-  if (p.out) return `<span class="stock out">Agotado · vuelve mañana</span>`;
+  if (p.out) return `<span class="stock out">Se acabó por hoy</span>`;
   if (p.left) return `<span class="stock low"><i></i>Quedan ${p.left}</span>`;
   return `<span class="stock"><i></i>Disponible</span>`;
 }
 function tagBadges(p) {
-  return p.tags.map(t => t === 'popular' ? `<span class="tagb">${I('flame')}Top</span>` : t === 'nuevo' ? `<span class="tagb new">Nuevo</span>` : t === 'veg' ? `<span class="tagb veg">${I('leaf')}</span>` : '').join('');
+  return p.tags.map(t => t === 'popular' ? `<span class="tagb">${I('flame')}Top</span>` : t === 'nuevo' ? `<span class="tagb new">Nuevo</span>` : t === 'frio' ? `<span class="tagb frio">${I('snow')}</span>` : t === 'veg' ? `<span class="tagb veg">${I('leaf')}</span>` : '').join('');
 }
 function addCtl(p, small) {
   if (p.out) return `<span class="soldout">Agotado</span>`;
@@ -857,7 +860,6 @@ const addSlot = (p, small) => `<span data-add="${p.id}" data-small="${small ? 1 
 function renderHome() {
   const h = new Date().getHours();
   const hi = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-  const date = new Date().toLocaleDateString('es-PE', {weekday:'long', day:'numeric', month:'long'});
   const last = LAST_ORDER.map(x => P[x.pid]);
   const lastTotal = LAST_ORDER.reduce((a, x) => a + P[x.pid].price * x.qty, 0);
   const mini = (id, rank) => { const p = P[id]; return `
@@ -868,46 +870,48 @@ function renderHome() {
     </article>`; };
   scr('home').innerHTML = `<div class="scroll">
     <header class="hhead">
-      <img class="hlogo" src="img/logo.png" alt="LUCET">
+      <div class="hlogo"><span class="wm">Abba</span><small>Café con propósito</small></div>
       <div class="hbtns">
         <button class="ib" data-act="theme" aria-label="Cambiar tema">${I('moon','t-moon')}${I('sun','t-sun')}</button>
         <button class="ib" data-act="tab" data-id="orders" aria-label="Mis pedidos">${I('receipt')}</button>
       </div>
     </header>
-    <section class="hello"><p>${hi} 👋</p><h1>¿Qué se te antoja <span>hoy</span>?</h1></section>
-    <div class="status"><span class="live"><i></i>Abierto</span><span>${I('clock')}Espera ~8 min</span><span class="peak">${I('flame')}Hora pico: pide y recoge sin cola</span></div>
-    <button class="searchbar" data-act="search">${I('search')}<span>Busca ceviche, menú, café…</span><kbd>30 s</kbd></button>
+    <section class="hello"><p>${hi} ☕</p><h1>¿Qué se te antoja <span>hoy</span>?</h1></section>
+    <div class="status"><span class="live"><i></i>Abierto</span><span class="mesa">${I('table')}Mesa ${MESA}</span><span>${I('clock')}Listo en ~6 min</span></div>
+    <button class="searchbar" data-act="search">${I('search')}<span>Busca latte, matcha, cheesecake…</span><kbd>30 s</kbd></button>
     <div class="hscroll cats">${CATS.map(c => `<button class="cat" data-act="cat" data-id="${c.id}"><span class="cimg"><img src="${IMG(c.img)}" alt=""></span>${c.name}</button>`).join('')}</div>
-    <button class="promo" data-act="open" data-id="m2">
-      <img src="${IMG('banner-mesa')}" alt="">
-      <div class="promo-in"><span class="kick">Solo hoy · hasta las 3 p.m.</span><h2>Menú ejecutivo</h2><p>Entrada + segundo a la parrilla + refresco + postre</p>
-        <div class="promo-price"><b>S/ 12.90</b><span class="go">Lo quiero${I('chev')}</span></div></div>
+    <button class="promo" data-act="open" data-id="f2">
+      <img src="${IMG('vaso-abba')}" alt="Iced caramel en vaso Abba">
+      <div class="promo-in"><span class="kick">El favorito de la tarde</span><h2>Iced caramel</h2><p>Espresso, leche fría y caramelo de la casa</p>
+        <div class="promo-price"><b>S/ 14.00</b><span class="go">Lo quiero${I('chev')}</span></div></div>
     </button>
     <section class="again card">
       <div class="again-thumbs">${last.map(p => `<img src="${IMG(p.img)}" alt="">`).join('')}</div>
-      <div class="again-txt"><small>Pide de nuevo</small><b>${last.map(p => p.name).join(' + ')}</b><span>${money(lastTotal)} · el jueves</span></div>
+      <div class="again-txt"><small>Tu pedido de siempre</small><b>${last.map(p => p.name).join(' + ')}</b><span>${money(lastTotal)} · el sábado</span></div>
       <button class="btn-mini" data-act="reorder">${I('repeat')}Repetir</button>
     </section>
     <section class="sec">
-      <div class="sec-h"><div><h2>Tu menú de hoy</h2><p style="text-transform:capitalize">${date}</p></div><button class="link" data-act="cat" data-id="menu">Ver menús</button></div>
+      <div class="sec-h"><div><h2>Brunch en masa madre</h2><p>Ciabatta horneada en casa</p></div><button class="link" data-act="cat" data-id="brunch">Ver todo</button></div>
       <div class="today card">
-        <div class="trow"><h4>Entradas</h4><div class="tlist">${ENTRADAS.map(e => `<div class="titem"><img src="${IMG(e.img)}" alt="">${e.label}</div>`).join('')}</div></div>
-        <div class="trow"><h4>Segundos</h4><div class="tlist">${P.m1.groups[1].opts.map(e => `<div class="titem"><img src="${IMG(e.img)}" alt="">${e.label}</div>`).join('')}</div></div>
-        <button class="btn sm" data-act="open" data-id="m1"><span>Arma tu menú</span><span class="amt">desde S/ 9.90</span></button>
+        <div class="tlist">${BRUNCH.map(id => `<button class="titem" data-act="open" data-id="${id}"><img src="${IMG(P[id].img)}" alt="">${P[id].name}<small>${money(P[id].price)}</small></button>`).join('')}</div>
+        <button class="btn sm" data-act="cat" data-id="brunch"><span>Arma tu brunch</span><span class="amt">desde S/ 18.00</span></button>
       </div>
     </section>
     <section class="sec">
-      <div class="sec-h"><div><h2>Lo más pedido esta semana</h2><p>Lo que está pidiendo todo el campus</p></div></div>
+      <div class="sec-h"><div><h2>Lo más pedido</h2><p>Lo que más se disfruta esta semana</p></div></div>
       <div class="hscroll pops">${POPULAR.map((id, i) => mini(id, i + 1)).join('')}</div>
     </section>
     <section class="sec">
-      <div class="sec-h"><div><h2>Pa’ fin de ciclo</h2><p>Rico y a menos de S/ 10</p></div><button class="link" data-act="cat" data-id="sanguches">Ver más</button></div>
+      <div class="sec-h"><div><h2>Un antojito</h2><p>Rico y hasta S/ 11</p></div><button class="link" data-act="cat" data-id="cafe">Ver más</button></div>
       <div class="hscroll pops">${CHEAP.map(id => mini(id)).join('')}</div>
     </section>
     <section class="sec">
+      <div class="verse card"><span class="wm">“</span><p>Nosotros amamos porque Él nos amó primero.</p><small>1 Juan 4:19 · ¡Jesús te ama!</small></div>
+    </section>
+    <section class="sec">
       <div class="place card">
-        <img src="img/local.jpg" alt="Local de LUCET en el campus PUCP">
-        <div class="place-in"><span class="pin">${I('pin')}</span><div><h3>Recoge en LUCET</h3><p>Campus PUCP · Av. Universitaria 1801, San Miguel. Muestra tu código en el mostrador.</p><span class="hours">● Abierto hoy hasta las 8:00 p.m.</span></div></div>
+        <img src="${IMG('local-abba')}" alt="Interior de Abba Cafetería">
+        <div class="place-in"><span class="pin">${I('pin')}</span><div><h3>Abba · Pueblo Libre</h3><p>Av. Simón Bolívar 1284. Pide desde tu mesa o para llevar y recoge en la barra con tu código.</p><span class="hours">● Abierto hoy hasta las 9:30 p.m.</span></div></div>
       </div>
     </section>
     <div class="spacer"></div>
@@ -948,15 +952,15 @@ function renderSearchResults() {
   const q = norm(S.q.trim());
   const body = $('#sbody');
   if (!body) return;
-  const row = p => `<div class="srow card ${p.out ? 'out' : ''}" data-act="open" data-id="${p.id}" role="button" tabindex="0"><img src="${IMG(p.img)}" alt=""><div class="sm"><b>${p.name}</b><small>${p.out ? 'Agotado · vuelve mañana' : p.desc}</small><span class="p">${money(p.price)}</span></div>${addSlot(p, true)}</div>`;
+  const row = p => `<div class="srow card ${p.out ? 'out' : ''}" data-act="open" data-id="${p.id}" role="button" tabindex="0"><img src="${IMG(p.img)}" alt=""><div class="sm"><b>${p.name}</b><small>${p.out ? 'Se acabó por hoy' : p.desc}</small><span class="p">${money(p.price)}</span></div>${addSlot(p, true)}</div>`;
   if (!q) {
-    body.innerHTML = `<div class="slabel">Búsquedas populares</div><div class="sugg">${['ceviche','menú','café','chicharrón','veggie','postre','combo'].map(s => `<button class="chip" data-act="sugg" data-id="${s}">${s}</button>`).join('')}</div>
+    body.innerHTML = `<div class="slabel">Búsquedas populares</div><div class="sugg">${['latte','matcha','frappé','cheesecake','ciabatta','iced','brownie'].map(s => `<button class="chip" data-act="sugg" data-id="${s}">${s}</button>`).join('')}</div>
       <div class="slabel">Lo más pedido</div><div class="sres">${POPULAR.slice(0, 4).map(id => row(P[id])).join('')}</div>`;
     return;
   }
-  const res = PRODUCTS.filter(p => norm(`${p.name} ${p.desc} ${CATS.find(c => c.id === p.cat).name} ${p.tags.includes('veg') ? 'veggie vegetariano' : ''} ${p.cat}`).includes(q));
+  const res = PRODUCTS.filter(p => norm(`${p.name} ${p.desc} ${CATS.find(c => c.id === p.cat).name} ${p.tags.includes('frio') ? 'helado frio iced' : ''} ${p.tags.includes('veg') ? 'veggie vegetariano' : ''} ${p.cat}`).includes(q));
   body.innerHTML = res.length ? `<div class="slabel">${res.length} resultado${res.length > 1 ? 's' : ''}</div><div class="sres">${res.map(row).join('')}</div>`
-    : `<div class="empty"><div class="big">${I('search')}</div><h3>No encontramos “${S.q}”</h3><p>Prueba con “menú”, “ceviche” o “café”.</p></div>`;
+    : `<div class="empty"><div class="big">${I('search')}</div><h3>No encontramos “${S.q}”</h3><p>Prueba con “latte”, “matcha” o “cheesecake”.</p></div>`;
 }
 
 function openDetail(pid) {
@@ -975,7 +979,7 @@ function renderDetail() {
       <div class="meta"><span class="star">${I('star','fill')}<b style="color:var(--text)">${p.rating}</b></span><span>${I('flame')}${p.orders} pedidos esta semana</span><span>${I('clock')}Listo en ~${p.mins} min</span></div>
       <p class="ddesc">${p.desc}</p>
       <div id="dgroups"></div>
-      ${p.out ? '' : `<label class="notef"><h3>¿Algo más para cocina?</h3><textarea id="dnote" placeholder="Ej. sin sal, la salsa aparte, bien cocido…">${D.note}</textarea></label>`}
+      ${p.out ? '' : `<label class="notef"><h3>¿Alguna indicación?</h3><textarea id="dnote" placeholder="Ej. extra caliente, poco hielo, la salsa aparte…">${D.note}</textarea></label>`}
       <div style="height:120px"></div>
     </div></div>
     <div class="foot dfoot" id="dfoot"></div>`;
@@ -1000,7 +1004,7 @@ function renderDetailDyn() {
   const missing = p.groups.find(g => g.req && D.sel[g.id] == null);
   const total = unitOf(p, D.sel) * D.qty;
   $('#dfoot').innerHTML = p.out
-    ? `<button class="btn center" disabled>Agotado por hoy · vuelve mañana</button>`
+    ? `<button class="btn center" disabled>Se acabó por hoy · vuelve mañana</button>`
     : `<span class="stepper neutral"><button data-act="dqty" data-id="-1" aria-label="Menos">${I('minus')}</button><b>${D.qty}</b><button data-act="dqty" data-id="1" aria-label="Más">${I('plus')}</button></span>
        <button class="btn" data-act="dadd" ${missing ? 'disabled' : ''}>${missing ? `<span>Elige tu ${missing.title.toLowerCase()}</span><span class="amt">${money(total)}</span>` : `<span>Agregar</span><span class="amt">${money(total)}</span>`}</button>`;
 }
@@ -1010,29 +1014,29 @@ function renderCart() {
   const t = totals();
   if (!cart.length) {
     el.innerHTML = `<div class="scroll"><div class="bar"><button class="ib" data-act="back" aria-label="Volver">${I('back')}</button><div class="bar-t"><h2>Tu pedido</h2></div></div>
-      <div class="empty" style="padding-top:90px"><div class="big">${I('bag')}</div><h3>Tu carrito está vacío</h3><p>Hay menú del día desde S/ 9.90. Solo te toma unos segundos.</p><button class="btn center" data-act="cat" data-id="menu">Ver el menú de hoy</button></div></div>`;
+      <div class="empty" style="padding-top:90px"><div class="big">${I('bag')}</div><h3>Tu pedido está vacío</h3><p>Un cafecito te espera desde S/ 7. Solo te toma unos segundos.</p><button class="btn center" data-act="cat" data-id="cafe">Ver la carta</button></div></div>`;
     return;
   }
   const inCart = new Set(cart.map(l => l.pid));
-  const ups = ['b1','p1','b5','s5','p3','b3'].filter(id => !inCart.has(id) && !P[id].out).slice(0, 4);
+  const ups = ['p7','p1','c3','p9','f2','b4'].filter(id => !inCart.has(id) && !P[id].out).slice(0, 4);
   el.innerHTML = `<div class="scroll">
-    <div class="stick"><div class="bar"><button class="ib" data-act="back" aria-label="Volver">${I('back')}</button><div class="bar-t"><h2>Tu pedido</h2><small>${t.count} producto${t.count > 1 ? 's' : ''} · listo en ~12 min</small></div><button class="link" data-act="clear" style="padding:10px">Vaciar</button></div></div>
+    <div class="stick"><div class="bar"><button class="ib" data-act="back" aria-label="Volver">${I('back')}</button><div class="bar-t"><h2>Tu pedido</h2><small>${t.count} producto${t.count > 1 ? 's' : ''} · listo en ~6 min</small></div><button class="link" data-act="clear" style="padding:10px">Vaciar</button></div></div>
     <div class="card cblock pick">
-      <div class="pick-h"><span class="pin">${I('pin')}</span><div><b>Recoges en LUCET · Campus PUCP</b><span>¿A qué hora pasas?</span></div></div>
-      <div class="slots">${SLOTS.map(s => `<button class="slot ${S.slot === s.id ? 'on' : ''}" data-act="slot" data-id="${s.id}"><b>${s.label}</b><small>${s.sub}</small></button>`).join('')}</div>
-      <div class="seg"><button class="${S.mode === 'aqui' ? 'on' : ''}" data-act="mode" data-id="aqui">${I('fork')}Como aquí</button><button class="${S.mode === 'llevar' ? 'on' : ''}" data-act="mode" data-id="llevar">${I('box')}Para llevar</button></div>
+      <div class="pick-h"><span class="pin">${I(S.mode === 'mesa' ? 'table' : 'pin')}</span><div>${S.mode === 'mesa' ? `<b>Te lo llevamos a la mesa ${MESA}</b><span>Detectada por el QR de tu mesa</span>` : `<b>Recoges en la barra · Abba</b><span>¿A qué hora pasas?</span>`}</div></div>
+      ${S.mode === 'llevar' ? `<div class="slots">${SLOTS.map(s => `<button class="slot ${S.slot === s.id ? 'on' : ''}" data-act="slot" data-id="${s.id}"><b>${s.label}</b><small>${s.sub}</small></button>`).join('')}</div>` : ''}
+      <div class="seg"><button class="${S.mode === 'mesa' ? 'on' : ''}" data-act="mode" data-id="mesa">${I('cup')}En mi mesa</button><button class="${S.mode === 'llevar' ? 'on' : ''}" data-act="mode" data-id="llevar">${I('box')}Para llevar</button></div>
     </div>
     <div class="card cblock lines">${cart.map(l => { const p = P[l.pid]; const d = descOf(p, l.sel); return `
       <div class="line"><img src="${IMG(p.img)}" alt=""><div class="line-m"><b>${p.name}</b>${d ? `<small>${d}</small>` : ''}${l.note ? `<small>“${l.note}”</small>` : ''}<span class="lp">${money(unitOf(p, l.sel) * l.qty)}</span></div>
         <span class="stepper"><button data-act="ldec" data-id="${l.uid}" aria-label="Quitar uno">${I(l.qty === 1 ? 'trash' : 'minus')}</button><b>${l.qty}</b><button data-act="linc" data-id="${l.uid}" aria-label="Agregar uno">${I('plus')}</button></span></div>`; }).join('')}
     </div>
     ${ups.length ? `<h3 class="hblock">¿Le sumas algo?</h3><div class="hscroll upsell">${ups.map(id => { const p = P[id]; return `<div class="ups"><img src="${IMG(p.img)}" alt=""><b>${p.name}</b><div class="ups-f"><span>${money(p.price)}</span>${addSlot(p, true)}</div></div>`; }).join('')}</div>` : ''}
-    <h3 class="hblock">Notas para cocina</h3>
-    <div class="cblock"><textarea id="cnote" placeholder="Ej. el arroz sin sal, la limonada bien helada 🙏">${S.notes}</textarea></div>
-    <div class="card cblock"><button class="toggle ${S.cutlery ? 'on' : ''}" data-act="cutlery" role="switch" aria-checked="${S.cutlery}"><span class="tt"><b>Necesito cubiertos descartables</b><small>${S.cutlery ? 'Te los ponemos en la bolsa' : 'Gracias por cuidar el campus 🌱'}</small></span><span class="sw"></span></button></div>
+    <h3 class="hblock">Notas para la barra</h3>
+    <div class="cblock"><textarea id="cnote" placeholder="Ej. el latte bien caliente, la ciabatta sin ensalada 🙏">${S.notes}</textarea></div>
+    <div class="card cblock"><button class="toggle ${S.cutlery ? 'on' : ''}" data-act="cutlery" role="switch" aria-checked="${S.cutlery}"><span class="tt"><b>Necesito sorbete</b><small>${S.cutlery ? 'Te lo ponemos con tu bebida' : 'Gracias por cuidar la creación 🌱'}</small></span><span class="sw"></span></button></div>
     <div class="card cblock totals">
       <div><span>Subtotal</span><span>${money(t.sub)}</span></div>
-      ${S.mode === 'llevar' ? `<div><span>Táper compostable</span><span>${money(t.tap)}</span></div>` : ''}
+      ${S.mode === 'llevar' ? `<div><span>Empaque para llevar</span><span>${money(t.tap)}</span></div>` : ''}
       <div><span>Tarifa de servicio</span><span class="free">Gratis</span></div>
       <div class="tot"><span>Total</span><span>${money(t.total)}</span></div>
     </div>
@@ -1046,15 +1050,15 @@ function renderCheckout() {
     {id:'yape', logo:'<span class="plogo yape">yape</span>', t:'Yape', s:'Aprueba desde tu app en segundos', x:`Te llegará una notificación para aprobar el pago.<div class="fld"><span>+51</span><input type="tel" value="987 654 321" aria-label="Celular Yape"></div>`},
     {id:'plin', logo:'<span class="plogo plin">plin</span>', t:'Plin', s:'Desde la app de tu banco', x:`Escanea el QR o usa tu número al confirmar.<div class="fld"><span>+51</span><input type="tel" value="987 654 321" aria-label="Celular Plin"></div>`},
     {id:'card', logo:`<span class="plogo card">${I('card')}</span>`, t:'Tarjeta', s:'Débito o crédito', x:`<div class="cardsv"><em>VISA</em>•••• 4821<span style="margin-left:auto;color:var(--muted);font-size:12px">Guardada</span></div>`},
-    {id:'cash', logo:`<span class="plogo cash">${I('cash')}</span>`, t:'Efectivo al recoger', s:'Pagas en caja al recoger', x:`Tu pedido entra a cocina al confirmar. Lleva sencillo si puedes 🙌`},
+    {id:'cash', logo:`<span class="plogo cash">${I('cash')}</span>`, t:'Efectivo en caja', s:'Pagas en caja al terminar', x:`Tu pedido entra a barra al confirmar. Pagas en caja antes de irte 🙌`},
   ];
   scr('checkout').innerHTML = `<div class="scroll">
     <div class="stick"><div class="bar"><button class="ib" data-act="back" aria-label="Volver">${I('back')}</button><div class="bar-t"><h2>Pagar</h2><small>Último paso, prometido</small></div></div></div>
     <div class="card cblock sum" id="sum">
       <button class="sum-h" data-act="sumtoggle"><div><b>Resumen del pedido</b><span>${t.count} producto${t.count > 1 ? 's' : ''} · ${cart.map(l => P[l.pid].name).slice(0, 2).join(', ')}${cart.length > 2 ? '…' : ''}</span></div>${I('chev')}</button>
-      <div class="sum-b">${cart.map(l => `<div><span>${l.qty}× ${P[l.pid].name}</span><b>${money(unitOf(P[l.pid], l.sel) * l.qty)}</b></div>`).join('')}${S.mode === 'llevar' ? `<div><span>Táper compostable</span><b>${money(t.tap)}</b></div>` : ''}</div>
+      <div class="sum-b">${cart.map(l => `<div><span>${l.qty}× ${P[l.pid].name}</span><b>${money(unitOf(P[l.pid], l.sel) * l.qty)}</b></div>`).join('')}${S.mode === 'llevar' ? `<div><span>Empaque para llevar</span><b>${money(t.tap)}</b></div>` : ''}</div>
     </div>
-    <div class="infos"><div class="card info"><small>Recojo</small><b>${slotLabel()}</b></div><div class="card info"><small>Modalidad</small><b>${S.mode === 'aqui' ? 'Como aquí' : 'Para llevar'}</b></div></div>
+    <div class="infos"><div class="card info"><small>${S.mode === 'mesa' ? 'Llega a' : 'Recojo'}</small><b>${S.mode === 'mesa' ? `Mesa ${MESA}` : slotLabel()}</b></div><div class="card info"><small>Modalidad</small><b>${S.mode === 'mesa' ? 'En mi mesa' : 'Para llevar'}</b></div></div>
     <h3 class="hblock" style="margin-top:8px">¿Cómo pagas?</h3>
     <div class="pays">${pays.map(p => `<div class="pay ${S.pay === p.id ? 'on' : ''}" data-act="pay" data-id="${p.id}" role="radio" aria-checked="${S.pay === p.id}" tabindex="0"><div class="pay-r">${p.logo}<div class="pay-t"><b>${p.t}</b><small>${p.s}</small></div><span class="tick">${I('check')}</span></div><div class="pay-x">${p.x}</div></div>`).join('')}</div>
     <h3 class="hblock">Comprobante</h3>
@@ -1062,11 +1066,11 @@ function renderCheckout() {
       ${S.doc === 'factura' ? `<input type="text" placeholder="RUC (11 dígitos)" style="margin-top:10px" inputmode="numeric">` : ''}</div>
     <div class="card cblock totals">
       <div><span>Subtotal</span><span>${money(t.sub)}</span></div>
-      ${t.tap ? `<div><span>Táper compostable</span><span>${money(t.tap)}</span></div>` : ''}
+      ${t.tap ? `<div><span>Empaque para llevar</span><span>${money(t.tap)}</span></div>` : ''}
       <div><span>Tarifa de servicio</span><span class="free">Gratis</span></div>
       <div class="tot"><span>Total a pagar</span><span>${money(t.total)}</span></div>
     </div>
-    <p class="legal">Al confirmar aceptas los términos de LUCET. Puedes cancelar mientras tu pedido no entre a cocina.</p>
+    <p class="legal">Al confirmar aceptas los términos de Abba. Puedes cancelar mientras tu pedido no entre a barra.</p>
     <div style="height:120px"></div></div>
     <div class="foot"><button class="btn" data-act="confirm" id="confirmbtn"><span>Confirmar pedido</span><span class="amt">${money(t.total)}</span></button></div>`;
 }
@@ -1080,16 +1084,16 @@ function qrSvg(seed) {
     if (v === null) v = r() > .52;
     if (v) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;
   }
-  return `<svg viewBox="0 0 ${n} ${n}" fill="#1B1420" role="img" aria-label="Código QR del pedido">${rects}</svg>`;
+  return `<svg viewBox="0 0 ${n} ${n}" fill="#332D27" role="img" aria-label="Código QR del pedido">${rects}</svg>`;
 }
 function renderSuccess() {
   if (!order) return;
   scr('success').innerHTML = `<div class="scroll">
     <div class="succ-top"><div class="okc"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1 id="stitle">¡Pedido confirmado!</h1><p id="ssub">Te avisamos apenas esté listo.</p></div>
-    <div class="card ticket" id="ticket"><div class="code"><small>Tu código</small><b>${order.code}</b><span>Muéstralo en el mostrador</span></div>${qrSvg(order.seed)}</div>
+    <div class="card ticket" id="ticket"><div class="code"><small>Tu código</small><b>${order.code}</b><span>${order.mode === 'mesa' ? `Para la mesa ${MESA}` : 'Muéstralo en la barra'}</span></div>${qrSvg(order.seed)}</div>
     <div class="card timeline" id="tline"></div>
-    <div class="infos" style="margin-top:14px"><div class="card info"><small>Recojo</small><b>${order.slot}</b></div><div class="card info"><small>Pagaste con</small><b>${order.pay} · ${money(order.total)}</b></div></div>
+    <div class="infos" style="margin-top:14px"><div class="card info"><small>${order.mode === 'mesa' ? 'Llega a' : 'Recojo'}</small><b>${order.mode === 'mesa' ? `Mesa ${MESA}` : order.slot}</b></div><div class="card info"><small>Pagaste con</small><b>${order.pay} · ${money(order.total)}</b></div></div>
     <div class="cblock" style="margin-top:4px"><button class="btn center ghost" data-act="gohome">Volver al inicio</button></div>
     <div style="height:40px"></div></div>`;
   renderTimeline();
@@ -1098,14 +1102,14 @@ function renderTimeline() {
   const el = $('#tline'); if (!el || !order) return;
   const steps = [
     {i:'receipt', t:'Pedido recibido', s:`${order.time} · pago aprobado`},
-    {i:'chef', t:'En preparación', s:'El equipo de cocina ya está en ello'},
-    {i:'bell', t:'¡Listo para recoger!', s:'Acércate al mostrador 2 con tu código'},
+    {i:'cup', t:'En preparación', s:'Nuestro equipo lo está preparando con cariño'},
+    {i:'bell', t:order.mode === 'mesa' ? '¡Va en camino a tu mesa!' : '¡Listo para recoger!', s:order.mode === 'mesa' ? `Te lo llevamos a la mesa ${MESA}` : 'Acércate a la barra con tu código'},
   ];
   el.innerHTML = steps.map((x, i) => `<div class="tl ${i < order.step ? 'done' : i === order.step ? (order.step === 2 ? 'done' : 'now') : 'wait'}"><span class="dotc">${I(i < order.step || order.step === 2 ? 'check' : x.i)}</span><div><b>${x.t}</b><small>${x.s}</small></div></div>`).join('');
   const ready = order.step === 2;
   $('#ticket')?.classList.toggle('ready', ready);
-  if ($('#stitle')) $('#stitle').textContent = ready ? '¡Tu pedido está listo!' : '¡Pedido confirmado!';
-  if ($('#ssub')) $('#ssub').textContent = ready ? 'Te esperamos en el mostrador 2 🙌' : `Recoge ${order.slot === 'Ya mismo (~12 min)' ? 'en ~12 min' : 'a las ' + order.slot}. Te avisamos apenas esté listo.`;
+  if ($('#stitle')) $('#stitle').textContent = ready ? (order.mode === 'mesa' ? '¡Ya va a tu mesa!' : '¡Tu pedido está listo!') : '¡Pedido confirmado!';
+  if ($('#ssub')) $('#ssub').textContent = ready ? (order.mode === 'mesa' ? 'Disfrútalo. ¡Dios te bendiga! 🙌' : 'Te esperamos en la barra 🙌') : order.mode === 'mesa' ? `Llega a tu mesa ${MESA} en ~6 min. Relájate, nosotros te lo llevamos.` : `Recoge ${order.slot === 'Ya mismo (~6 min)' ? 'en ~6 min' : 'a las ' + order.slot}. Te avisamos apenas esté listo.`;
 }
 
 const RENDER = {home:renderHome, category:renderCategory, search:renderSearch, detail:renderDetail, cart:renderCart, checkout:renderCheckout, success:renderSuccess};
@@ -1193,7 +1197,7 @@ function cartChanged() {
   app.classList.toggle('has-cart', t.count > 0);
   $('#cp-count').textContent = t.count;
   $('#cp-total').textContent = money(t.total);
-  $('#cp-sub').textContent = `${t.count} producto${t.count === 1 ? '' : 's'} · recoge en ~12 min`;
+  $('#cp-sub').textContent = `${t.count} producto${t.count === 1 ? '' : 's'} · ${S.mode === 'mesa' ? 'a tu mesa' : 'listo'} en ~6 min`;
   refreshAdds();
   if (cur() === 'cart') { const sc = $('.scroll', scr('cart')); const y = sc?.scrollTop || 0; renderCart(); const sc2 = $('.scroll', scr('cart')); if (sc2) sc2.scrollTop = y; }
 }
@@ -1206,7 +1210,7 @@ function refreshAdds() {
 }
 function seedCart() {
   if (cart.length) return;
-  addLine('m1', {entrada:'zapallo', segundo:'arrozpollo', refresco:'chicha'}, '', 1, null, true);
+  addLine('c4', defaults(P.c4), '', 1, null, true);
   addLine('b1', defaults(P.b1), '', 1, null, true);
   addLine('p1', defaults(P.p1), '', 1, null, true);
 }
@@ -1254,7 +1258,7 @@ function stopTimer() {
   const s = (performance.now() - t0) / 1000;
   $('#tv').textContent = s.toFixed(1) + ' s';
   $('#tv').classList.toggle('good', s <= 30);
-  $('#tvp').textContent = s <= 30 ? '¡Pedido en menos de 30 segundos! ✓' : 'Pedido listo. Prueba “Pide de nuevo” para hacerlo más rápido.';
+  $('#tvp').textContent = s <= 30 ? '¡Pedido en menos de 30 segundos! ✓' : 'Pedido listo. Prueba “Repetir” tu pedido de siempre para hacerlo más rápido.';
   t0 = 'done';
 }
 function resetTimer() { clearInterval(tInt); t0 = null; $('#tv').textContent = '0.0 s'; $('#tv').classList.remove('good'); $('#tvp').textContent = 'El cronómetro arranca con tu primer producto y se detiene al confirmar el pedido.'; }
@@ -1263,12 +1267,12 @@ function resetTimer() { clearInterval(tInt); t0 = null; $('#tv').textContent = '
 function placeOrder(direct) {
   const t = totals();
   const payNames = {yape:'Yape', plin:'Plin', card:'Tarjeta', cash:'Efectivo'};
-  order = {code:'L-' + (200 + Math.floor(Math.random() * 90)), seed:Math.floor(Math.random() * 9999) + 1, total:t.total, pay:payNames[S.pay], slot:slotLabel(), time:fmtTime(new Date()), step:0};
+  order = {mode:S.mode, code:'A-' + (100 + Math.floor(Math.random() * 90)), seed:Math.floor(Math.random() * 9999) + 1, total:t.total, pay:payNames[S.pay], slot:slotLabel(), time:fmtTime(new Date()), step:0};
   cart = []; S.notes = ''; cartChanged(); stopTimer();
   orderTimers.forEach(clearTimeout);
   orderTimers = [
     setTimeout(() => { order.step = 1; renderTimeline(); }, 2600),
-    setTimeout(() => { order.step = 2; renderTimeline(); try { navigator.vibrate?.([30, 60, 30]); } catch (e) {} toast(`¡Tu pedido ${order.code} está listo!<small>Acércate al mostrador 2</small>`, {ok:true, ms:4200}); }, 9500),
+    setTimeout(() => { order.step = 2; renderTimeline(); try { navigator.vibrate?.([30, 60, 30]); } catch (e) {} toast(order.mode === 'mesa' ? `¡Tu pedido ${order.code} va a tu mesa!<small>Mesa ${MESA} · que lo disfrutes</small>` : `¡Tu pedido ${order.code} está listo!<small>Acércate a la barra</small>`, {ok:true, ms:4200}); }, 9500),
   ];
   $('.tab[data-id="orders"]').classList.add('live');
   if (direct) { jump(['home','success']); return; }
@@ -1282,7 +1286,7 @@ function applyTheme(t) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.dark = dark ? '1' : '';
   $$('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.id === (dark ? 'dark' : 'light')));
-  try { localStorage.setItem('lucet-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  try { localStorage.setItem('abba-theme', dark ? 'dark' : 'light'); } catch (e) {}
 }
 
 /* ============ events ============ */
@@ -1326,7 +1330,7 @@ document.addEventListener('click', e => {
     case 'clear': { const saved = cart.map(l => ({...l})); cart = []; cartChanged(); toast('Carrito vaciado', {ok:true, action:'Deshacer', onAction:() => { cart = saved; cartChanged(); }}); break; }
     case 'slot': S.slot = id; renderCart(); break;
     case 'mode': S.mode = id; cartChanged(); if (cur() !== 'cart') renderCart(); break;
-    case 'cutlery': S.cutlery = !S.cutlery; t.classList.toggle('on', S.cutlery); t.setAttribute('aria-checked', S.cutlery); $('small', t).textContent = S.cutlery ? 'Te los ponemos en la bolsa' : 'Gracias por cuidar el campus 🌱'; break;
+    case 'cutlery': S.cutlery = !S.cutlery; t.classList.toggle('on', S.cutlery); t.setAttribute('aria-checked', S.cutlery); $('small', t).textContent = S.cutlery ? 'Te lo ponemos con tu bebida' : 'Gracias por cuidar la creación 🌱'; break;
     case 'checkout': show('checkout'); break;
     case 'sumtoggle': $('#sum').classList.toggle('open'); break;
     case 'pay': if (e.target.closest('input')) break; S.pay = id; $$('.pay').forEach(x => { x.classList.toggle('on', x.dataset.id === id); x.setAttribute('aria-checked', x.dataset.id === id); }); break;
@@ -1341,7 +1345,7 @@ document.addEventListener('click', e => {
       toast(`Listo: tu pedido de siempre<small>${LAST_ORDER.map(x => P[x.pid].name).join(' + ')} · ${money(totals().total)}</small>`, {img:P[LAST_ORDER[0].pid].img, action:'Ver', onAction:() => show('cart')}); break;
     case 'tab':
       if (id === 'home') { while (stack.length > 1) back(); }
-      else if (id === 'carta') { S.cat = 'carta'; S.filters.clear(); if (cur() === 'category') renderCategory(); else { while (stack.length > 1) back(); show('category'); } }
+      else if (id === 'carta') { S.cat = 'cafe'; S.filters.clear(); if (cur() === 'category') renderCategory(); else { while (stack.length > 1) back(); show('category'); } }
       else if (id === 'orders') { if (order) { while (stack.length > 1) back(); show('success'); } else toast('Aún no tienes pedidos activos<small>Cuando pidas, aquí verás el estado en vivo</small>', {ok:true}); }
       break;
     case 'sugg': S.q = id; $('#sinput').value = id; renderSearchResults(); break;
@@ -1367,16 +1371,16 @@ function goTo(name) {
   if (name === 'splash') { playSplash(); return; }
   closeSplash(true);
   if (name === 'home') jump(['home']);
-  else if (name === 'category') { S.cat = 'menu'; S.filters.clear(); jump(['home','category']); }
+  else if (name === 'category') { S.cat = 'cafe'; S.filters.clear(); jump(['home','category']); }
   else if (name === 'search') { jump(['home','search']); }
-  else if (name === 'detail') { const pid = P[hp.get('p')] ? hp.get('p') : 'c1'; const p = P[pid]; S.cat = p.cat; D.pid = pid; D.sel = defaults(p); D.qty = 1; D.note = ''; jump(['home','category','detail']); }
+  else if (name === 'detail') { const pid = P[hp.get('p')] ? hp.get('p') : 'c3'; const p = P[pid]; S.cat = p.cat; D.pid = pid; D.sel = defaults(p); D.qty = 1; D.note = ''; jump(['home','category','detail']); }
   else if (name === 'cart') { seedCart(); jump(['home','cart']); }
   else if (name === 'checkout') { seedCart(); jump(['home','cart','checkout']); }
   else if (name === 'success') { if (!order || cart.length) { seedCart(); placeOrder(true); } else jump(['home','success']); }
 }
 function resetDemo() {
   cart = []; order = null; orderTimers.forEach(clearTimeout); orderTimers = [];
-  Object.assign(S, {cat:'menu', filters:new Set(), slot:'asap', mode:'aqui', cutlery:false, notes:'', pay:'yape', doc:'boleta', q:''});
+  Object.assign(S, {cat:'cafe', filters:new Set(), slot:'asap', mode:'mesa', cutlery:false, notes:'', pay:'yape', doc:'boleta', q:''});
   $('.tab[data-id="orders"]').classList.remove('live');
   cartChanged(); resetTimer(); jump(['home']); playSplash();
 }
@@ -1390,7 +1394,7 @@ function fit() {
   d.style.marginBottom = `${-868 * (1 - s)}px`;
 }
 function tick() { $('#clock').textContent = new Date().toLocaleTimeString('es-PE', {hour:'numeric', minute:'2-digit', hour12:false}); }
-let savedTheme = null; try { savedTheme = localStorage.getItem('lucet-theme'); } catch (e) {}
+let savedTheme = null; try { savedTheme = localStorage.getItem('abba-theme'); } catch (e) {}
 applyTheme(savedTheme);
 renderHome(); updateChrome(); cartChanged(); fit(); tick();
 setInterval(tick, 20000);
