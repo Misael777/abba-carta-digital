@@ -30,12 +30,33 @@ abstract final class Entorno {
   /// Id del local (Abba) en la tabla `locales`.
   static const localId = String.fromEnvironment('LOCAL_ID');
 
+  /// URL base de las fotos (dominio de R2), p. ej. `https://img.abba.pe/`.
+  static const imgBaseUrl = String.fromEnvironment('IMG_BASE_URL');
+
+  /// URL pública de la web del cliente (para la página de pago en la app móvil).
+  static const appUrl = String.fromEnvironment(
+    'APP_URL',
+    defaultValue: 'https://pide.abba.pe',
+  );
+
+  /// Modo demo: la app usa la carta incluida en la app, sin Supabase ni pagos reales.
+  static const modoDemo = bool.fromEnvironment('MODO_DEMO');
+
   static bool get esProduccion => ambiente == 'prod';
 
+  /// URL completa de una foto de la carta (clave en R2 → URL pública).
+  static String? foto(String? clave) {
+    if (clave == null || clave.isEmpty) return null;
+    if (clave.startsWith('http')) return clave;
+    return '$imgBaseUrl$clave';
+  }
+
   /// Lista de variables obligatorias que faltan (vacía = todo bien).
-  static List<String> get faltantes => [
-    if (supabaseUrl.isEmpty) 'SUPABASE_URL',
-    if (supabasePublishableKey.isEmpty) 'SUPABASE_PUBLISHABLE_KEY',
-    if (localId.isEmpty) 'LOCAL_ID',
-  ];
+  static List<String> get faltantes => modoDemo
+      ? const []
+      : [
+          if (supabaseUrl.isEmpty) 'SUPABASE_URL',
+          if (supabasePublishableKey.isEmpty) 'SUPABASE_PUBLISHABLE_KEY',
+          if (localId.isEmpty) 'LOCAL_ID',
+        ];
 }

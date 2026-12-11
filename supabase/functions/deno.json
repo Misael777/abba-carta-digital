@@ -2,11 +2,21 @@
   "tasks": {
     "test": "deno test --allow-env",
     "lint": "deno lint",
-    "check": "deno check _shared/pasarelas/index.ts"
+    "check": "deno check _shared/**/*.ts */index.ts"
   },
   "imports": {
-    "@std/assert": "jsr:@std/assert@^1"
+    "@std/assert": "jsr:@std/assert@^1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2",
+    "aws4fetch": "npm:aws4fetch@1"
   },
-  "fmt": { "lineWidth": 110 },
-  "lint": { "rules": { "tags": ["recommended"] } }
+  "fmt": {
+    "lineWidth": 110
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "recommended"
+      ]
+    }
+  }
 }

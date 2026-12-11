@@ -21,6 +21,8 @@ export interface CrearCobroInput {
 
 export interface Cobro {
   externoId: string;
+  /** Id de nuestro pedido (external_reference / metadata). */
+  pedidoId?: string;
   estado: EstadoCobro;
   montoCent: number;
   /** Comisión cobrada por la pasarela, si la informa. */

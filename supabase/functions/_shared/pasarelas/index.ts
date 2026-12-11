@@ -17,7 +17,7 @@ export function obtenerPasarela(c: CredencialesLocal, env = Deno.env): Pasarela 
   switch (c.pasarela) {
     case "mercadopago":
       return new MercadoPago({
-        accessToken: c.secreto,
+        accessToken: tokenMp(c.secreto),
         webhookSecret: requerido(env, "MP_WEBHOOK_SECRET"),
         split: env.get("MP_SPLIT") !== "false",
       });
@@ -27,6 +27,12 @@ export function obtenerPasarela(c: CredencialesLocal, env = Deno.env): Pasarela 
         claveWebhook: requerido(env, "CULQI_WEBHOOK_CLAVE"),
       });
   }
+}
+
+/** El secreto de MP se guarda como JSON {access_token, refresh_token, expira}. */
+function tokenMp(secreto: string): string {
+  if (!secreto.trim().startsWith("{")) return secreto;
+  return (JSON.parse(secreto) as { access_token: string }).access_token;
 }
 
 function requerido(env: typeof Deno.env, k: string): string {

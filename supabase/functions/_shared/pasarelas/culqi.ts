@@ -54,6 +54,7 @@ export class Culqi implements Pasarela {
       : "rechazado";
     return {
       externoId: String(c.id),
+      pedidoId: (c.metadata as { pedido_id?: string } | undefined)?.pedido_id,
       estado,
       montoCent: monto,
       feeCent: typeof c.total_fee === "number" ? c.total_fee : undefined,

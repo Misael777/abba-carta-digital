@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagar · Abba</title>
+  <style>
+    body { margin: 0; font: 16px system-ui, sans-serif; background: #FCFAF3; color: #332D27;
+           display: grid; place-items: center; min-height: 100vh; }
+    p { opacity: .7 }
+  </style>
+</head>
+<body>
+  <p id="msg">Conectando con la pasarela…</p>
+  <script src="pagar.js"></script>
+  <script>
+    // Página para la app móvil (webview). Recibe los datos por el fragmento (#) y
+    // devuelve el token por el canal "AbbaPago". No recibe ni guarda la sesión del usuario.
+    (async () => {
+      const enviar = (d) => window.AbbaPago && window.AbbaPago.postMessage(JSON.stringify(d));
+      try {
+        const o = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+        const r = await window.abbaTokenizar(o);
+        enviar({ ok: true, ...r });
+      } catch (e) {
+        enviar({ ok: false, error: String(e && e.message || e) });
+      }
+    })();
+  </script>
+</body>
+</html>

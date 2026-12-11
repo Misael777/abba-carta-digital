@@ -75,6 +75,7 @@ export class MercadoPago implements Pasarela {
     const estado = ESTADOS[String(p.status)] ?? "pendiente";
     return {
       externoId: String(p.id),
+      pedidoId: p.external_reference ? String(p.external_reference) : undefined,
       estado,
       montoCent: aCent(Number(p.transaction_amount ?? 0)),
       feeCent: fees.length ? aCent(feeMp) : undefined,

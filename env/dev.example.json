@@ -5,5 +5,8 @@
   "LOCAL_ID": "00000000-0000-0000-0000-00000000abba",
   "PASARELA": "mercadopago",
   "MP_PUBLIC_KEY": "",
-  "CULQI_PUBLIC_KEY": ""
+  "CULQI_PUBLIC_KEY": "",
+  "IMG_BASE_URL": "https://img.tu-dominio.pe/",
+  "MODO_DEMO": false,
+  "APP_URL": "http://localhost:8080"
 }

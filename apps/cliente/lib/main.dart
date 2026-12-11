@@ -14,6 +14,11 @@ Future<void> main() async {
     return;
   }
 
+  if (Entorno.modoDemo) {
+    runApp(const ProviderScope(child: AbbaClienteApp()));
+    return;
+  }
+
   await Supabase.initialize(
     url: Entorno.supabaseUrl,
     publishableKey: Entorno.supabasePublishableKey,
