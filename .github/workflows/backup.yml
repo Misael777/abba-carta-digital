@@ -41,4 +41,5 @@ jobs:
             --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
       - name: Sin configurar
         if: env.DB_URL == ''
-        run: echo "Respaldo omitido: falta SUPABASE_DB_URL" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Respaldo omitido (falta SUPABASE_DB_URL)" >> "$GITHUB_STEP_SUMMARY"
