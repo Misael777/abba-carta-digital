@@ -32,7 +32,7 @@ jobs:
           cache: true
       - name: Configurar llaves
         run: |
-          printf '%s' "${ENV_JSON:-{\}}" > env/build.json
+          if [ -n "$ENV_JSON" ]; then printf '%s' "$ENV_JSON"; else echo '{}'; fi > env/build.json
           if [ -n "$KS" ]; then
             echo "$KS" | base64 -d > apps/cliente/android/app/abba.jks
             cat > apps/cliente/android/key.properties <<EOF
@@ -62,7 +62,7 @@ jobs:
           flutter-version: 3.41.5
           channel: stable
           cache: true
-      - run: printf '%s' "${ENV_JSON:-{\}}" > env/build.json
+      - run: if [ -n "$ENV_JSON" ]; then printf '%s' "$ENV_JSON"; else echo '{}'; fi > env/build.json
       - name: Build iOS (sin firmar)
         working-directory: apps/cliente
         run: flutter build ipa --release --no-codesign --dart-define-from-file=../../env/build.json
