@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -32,6 +32,41 @@
 
   <title>Abba en tu mesa</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Pantalla de carga: se ve al instante mientras baja la app (≈3 MB).
+       Usa la misma fuente del logo que luego usa Flutter (queda en caché). -->
+  <link rel="preload" href="assets/packages/abba_ui/fonts/Shrikhand-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face {
+      font-family: "AbbaLogo";
+      src: url("assets/packages/abba_ui/fonts/Shrikhand-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+    html, body { margin: 0; height: 100%; background: #FCFAF3; }
+    #carga {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #FCFAF3; color: #434C1B; transition: opacity .25s ease;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    #carga .logo { font-family: "AbbaLogo", Georgia, serif; font-size: 56px; line-height: 1; }
+    #carga .barra { width: 120px; height: 4px; border-radius: 4px; background: #F5F0E3; overflow: hidden; }
+    #carga .barra::after {
+      content: ""; display: block; width: 40%; height: 100%; border-radius: 4px;
+      background: #434C1B; animation: abba-carga 1.1s ease-in-out infinite;
+    }
+    #carga p { margin: 0; font-size: 14px; color: #7A6F62; }
+    #carga.listo { opacity: 0; pointer-events: none; }
+    @keyframes abba-carga { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    @media (prefers-color-scheme: dark) {
+      html, body, #carga { background: #15130E; }
+      #carga { color: #B9C774; }
+      #carga .barra { background: #29251D; }
+      #carga .barra::after { background: #B9C774; }
+      #carga p { color: #A89E8E; }
+    }
+    @media (prefers-reduced-motion: reduce) { #carga .barra::after { animation: none; width: 100%; } }
+  </style>
 </head>
 <body>
   <!--
@@ -42,7 +77,21 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="pagar.js"></script>
+  <div id="carga" role="status" aria-live="polite">
+    <div class="logo">Abba</div>
+    <div class="barra" aria-hidden="true"></div>
+    <p>Preparando la carta…</p>
+  </div>
+  <noscript>Para ver la carta de Abba activa JavaScript en tu navegador.</noscript>
+  <script>
+    window.addEventListener("flutter-first-frame", function () {
+      var c = document.getElementById("carga");
+      if (!c) return;
+      c.classList.add("listo");
+      setTimeout(function () { c.remove(); }, 300);
+    });
+  </script>
+  <script src="pagar.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ void main() {
     final assets = RegExp(
       r'asset: (fonts/\S+\.ttf)',
     ).allMatches(pubspec).map((m) => m.group(1)!).toList();
-    expect(assets, hasLength(9));
+    expect(assets, hasLength(8));
     for (final a in assets) {
       expect(File(a).existsSync(), isTrue, reason: a);
     }

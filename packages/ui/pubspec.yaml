@@ -20,6 +20,10 @@ dev_dependencies:
 flutter:
   # Fuentes empaquetadas (licencia OFL en fonts/). Se usan con
   # package: 'abba_ui' desde AbbaFuentes.
+  # DM Sans y Shrikhand van recortadas a latín (español) con fontTools para
+  # pesar menos. Playfair Display va completa: su licencia reserva el nombre
+  # y no permite distribuir una versión modificada con ese nombre.
+  # Playfair solo se usa en 700 y 800.
   fonts:
     - family: DMSans
       fonts:
@@ -34,7 +38,6 @@ flutter:
           weight: 800
     - family: PlayfairDisplay
       fonts:
-        - asset: fonts/PlayfairDisplay-Regular.ttf
         - asset: fonts/PlayfairDisplay-Bold.ttf
           weight: 700
         - asset: fonts/PlayfairDisplay-ExtraBold.ttf
