@@ -1,0 +1,9 @@
+{
+  "AMBIENTE": "dev",
+  "SUPABASE_URL": "https://TU-PROYECTO.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_PEGA_AQUI",
+  "LOCAL_ID": "00000000-0000-0000-0000-00000000abba",
+  "PASARELA": "mercadopago",
+  "MP_PUBLIC_KEY": "",
+  "CULQI_PUBLIC_KEY": ""
+}

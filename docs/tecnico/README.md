@@ -16,6 +16,7 @@ App de carta digital y pedidos para Abba Cafetería.
 | 05 | [Infraestructura y DevOps](05_infraestructura_y_devops.md) | Ambientes, Cloudflare, Supabase, CI/CD, monitoreo, costos, runbook |
 | 06 | [Seguridad, calidad y legal](06_seguridad_calidad_y_legal.md) | Seguridad, pruebas, accesibilidad, requisitos legales en Perú, SLA |
 | 07 | [Plataformas y publicación](07_plataformas_y_publicacion.md) | Android, iOS, web, escritorio, tiendas, versiones |
+| — | [Configurar llaves](CONFIGURAR_LLAVES.md) | Dónde poner las llaves de Supabase y pasarelas, subir la base de datos sin Docker |
 
 ## Sprints (8 semanas + 5 de soporte)
 

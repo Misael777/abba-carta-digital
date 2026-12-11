@@ -36,6 +36,20 @@ jobs:
         run: flutter build web --release
         working-directory: apps/cliente
 
+  base-de-datos:
+    name: Base de datos (migraciones, carta y permisos)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
   functions:
     name: Edge Functions (lint y pruebas)
     runs-on: ubuntu-latest

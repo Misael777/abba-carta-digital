@@ -27,3 +27,17 @@ Abrir `dev.pide.<dominio>/m/4` en un celular: carta real de Abba con fotos, filt
 ## Dependencias de Abba
 - Carta final con precios (inicio del sprint).
 - Fotos (fin del sprint; mientras tanto, fotos de referencia).
+
+---
+
+## Estado (actualizado 10-12-2026)
+
+| ID | Estado | Notas |
+|---|---|---|
+| ABBA-10 | ✅ Hecho | `supabase/migrations/20261210000001_esquema.sql` |
+| ABBA-11 | ✅ Hecho | `20261210000002_rls.sql`; la barra marca agotados con `marcar_agotado()`. Pruebas con PGlite (sin Docker) en lugar de pgTAP: `supabase/tests`, 26 pruebas, corren en CI |
+| ABBA-12 | ✅ Hecho (confirmar con Abba) | `supabase/seed.sql`: 7 categorías, 35 productos, 68 grupos, 197 opciones, 10 mesas. Horario y número de mesas son supuestos |
+| ABBA-14 | 🟡 Parcial | Perfil automático por trigger; sesión anónima en la app. Falta login de staff (panel) |
+| ABBA-13, 15–21 | ⏳ Siguiente | Pantallas de la carta, buscador, tiempo real, fotos a R2, despliegue |
+
+Variables de entorno: `env/dev.example.json` (públicas) y `supabase/functions/.env.example` (secretas). Guía: [CONFIGURAR_LLAVES.md](../CONFIGURAR_LLAVES.md).

@@ -3,4 +3,5 @@ library;
 
 export 'src/colores.dart';
 export 'src/componentes.dart';
+export 'src/config_faltante.dart';
 export 'src/tema.dart';

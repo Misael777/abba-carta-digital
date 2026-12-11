@@ -3,4 +3,5 @@ library;
 
 export 'src/carta.dart';
 export 'src/dinero.dart';
+export 'src/entorno.dart';
 export 'src/pedido.dart';
