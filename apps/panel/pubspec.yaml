@@ -19,8 +19,8 @@ dependencies:
   url_launcher: ^6.3.1
   pdf: ^3.11.3
   printing: ^5.14.2
-  # image (vía pdf/printing) necesita archive reciente
-  archive: ^4.7.0
+  # pdf <3.13 exige archive <4.1; image 4.5.x es la última compatible con esa archive
+  image: 4.5.4
   http: ^1.4.0
   file_picker: ^10.3.0
   audioplayers: ^6.5.0
