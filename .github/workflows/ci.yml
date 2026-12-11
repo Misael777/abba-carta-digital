@@ -32,9 +32,15 @@ jobs:
       - name: Pruebas app cliente
         run: flutter test
         working-directory: apps/cliente
+      - name: Pruebas panel
+        run: flutter test
+        working-directory: apps/panel
       - name: Build web cliente
         run: flutter build web --release
         working-directory: apps/cliente
+      - name: Build web panel
+        run: flutter build web --release
+        working-directory: apps/panel
 
   base-de-datos:
     name: Base de datos (migraciones, carta y permisos)

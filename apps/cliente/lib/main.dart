@@ -1,6 +1,7 @@
 import 'package:abba_core/abba_core.dart';
 import 'package:abba_ui/abba_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -8,6 +9,8 @@ import 'app/app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // URLs limpias en la web: pide.abba.pe/m/4 (sin #).
+  usePathUrlStrategy();
 
   if (Entorno.faltantes.isNotEmpty) {
     runApp(ConfigFaltanteApp(faltantes: Entorno.faltantes));
