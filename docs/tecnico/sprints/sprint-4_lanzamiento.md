@@ -30,8 +30,8 @@ Ver la checklist completa en [lanzamiento_prd.md](lanzamiento_prd.md).
 |---|---|---|
 | ABBA-70 Ajustes del piloto | ⏳ | Después del piloto |
 | ABBA-71 Seguridad | 🟡 | RLS con pruebas, gitleaks en CI, cabeceras web (CSP en modo reporte hasta el piloto) |
-| ABBA-72 Rendimiento | ⏳ | Medir con Lighthouse en dev; empaquetar fuentes para evitar el parpadeo inicial |
-| ABBA-73 Observabilidad | ⏳ | Falta crear Sentry y monitor de disponibilidad |
+| ABBA-72 Rendimiento | 🟡 | Fuentes empaquetadas (sin parpadeo ni descarga a Google). Falta medir con Lighthouse en dev |
+| ABBA-73 Observabilidad | 🟡 | Sentry integrado en app y panel (se activa con `SENTRY_DSN`). Falta crear la cuenta y un monitor de disponibilidad (p. ej. UptimeRobot) |
 | ABBA-74 Respaldo | ✅ flujo | `backup.yml` semanal cifrado a R2; probar restauración |
 | ABBA-75 Capacitación | ✅ | [docs/operacion/GUIA_BARRA.md](../../operacion/GUIA_BARRA.md) |
 | ABBA-76 Publicación | 🟡 | `deploy.yml` (dev en cada push, prod con tag) listo; faltan secretos |

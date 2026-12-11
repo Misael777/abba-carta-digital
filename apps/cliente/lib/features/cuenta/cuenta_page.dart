@@ -1,5 +1,6 @@
 import 'package:abba_core/abba_core.dart';
 import 'package:abba_ui/abba_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,9 +9,29 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../app/providers.dart';
 import '../carrito/carrito.dart';
 
-final _misPedidosProvider = FutureProvider<List<PedidoVivo>>(
-  (ref) => ref.watch(pedidosRepositorioProvider).misPedidos(),
-);
+final _misPedidosProvider = FutureProvider<List<PedidoVivo>>((ref) {
+  // Se recarga al entrar o salir de una cuenta.
+  ref.watch(_usuarioProvider.select((u) => u.value?.id));
+  return ref.watch(pedidosRepositorioProvider).misPedidos();
+});
+
+/// Usuario actual, reactivo a inicios y cierres de sesión (vuelta del OAuth).
+final _usuarioProvider = StreamProvider<User?>((ref) async* {
+  if (Entorno.modoDemo) {
+    yield null;
+    return;
+  }
+  final auth = Supabase.instance.client.auth;
+  yield auth.currentUser;
+  await for (final e in auth.onAuthStateChange) {
+    yield e.session?.user;
+  }
+});
+
+/// A dónde vuelve el navegador tras el login con Google/Apple.
+String get _redireccionOAuth => kIsWeb
+    ? '${Uri.base.origin}/cuenta'
+    : 'pe.abba.abbacliente://login-callback/';
 
 /// Cuenta opcional: historial, "Pide de nuevo", vincular correo y borrar cuenta.
 class CuentaPage extends ConsumerWidget {
@@ -20,9 +41,7 @@ class CuentaPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.abba;
     final pedidos = ref.watch(_misPedidosProvider);
-    final usuario = Entorno.modoDemo
-        ? null
-        : Supabase.instance.client.auth.currentUser;
+    final usuario = ref.watch(_usuarioProvider).value;
     final anonimo = usuario?.isAnonymous ?? true;
 
     return Scaffold(
@@ -55,9 +74,34 @@ class CuentaPage extends ConsumerWidget {
                   if (anonimo && !Entorno.modoDemo) ...[
                     const SizedBox(height: 12),
                     OutlinedButton.icon(
+                      icon: const Icon(Icons.g_mobiledata, size: 28),
+                      label: const Text('Continuar con Google'),
+                      onPressed: () =>
+                          _oauth(context, OAuthProvider.google, vincular: true),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.apple),
+                      label: const Text('Continuar con Apple'),
+                      onPressed: () =>
+                          _oauth(context, OAuthProvider.apple, vincular: true),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
                       icon: const Icon(Icons.mail_outline),
                       label: const Text('Guardar mi correo'),
                       onPressed: () => _vincularCorreo(context),
+                    ),
+                    TextButton(
+                      onPressed: () => _yaTengoCuenta(context),
+                      child: const Text('¿Ya tienes cuenta? Inicia sesión'),
+                    ),
+                  ],
+                  if (!anonimo && !Entorno.modoDemo) ...[
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => _cerrarSesion(context),
+                      child: const Text('Cerrar sesión'),
                     ),
                   ],
                 ],
@@ -156,6 +200,83 @@ class CuentaPage extends ConsumerWidget {
       ),
     );
     if (agregados > 0) context.push('/carrito');
+  }
+
+  /// Google o Apple. Con [vincular] la sesión de invitado se convierte en
+  /// cuenta y conserva sus pedidos; si no, se entra a una cuenta existente.
+  Future<void> _oauth(
+    BuildContext context,
+    OAuthProvider proveedor, {
+    required bool vincular,
+  }) async {
+    final auth = Supabase.instance.client.auth;
+    try {
+      if (vincular) {
+        await auth.linkIdentity(proveedor, redirectTo: _redireccionOAuth);
+      } else {
+        await auth.signInWithOAuth(proveedor, redirectTo: _redireccionOAuth);
+      }
+    } on AuthException catch (e) {
+      if (!context.mounted) return;
+      final yaExiste =
+          e.code == 'identity_already_exists' ||
+          e.message.toLowerCase().contains('already');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            yaExiste
+                ? 'Esa cuenta ya existe: usa "¿Ya tienes cuenta? Inicia sesión".'
+                : 'No se pudo iniciar sesión: ${e.message}',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _yaTengoCuenta(BuildContext context) => showModalBottomSheet(
+    context: context,
+    showDragHandle: true,
+    builder: (sheet) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Entra a tu cuenta para ver tus pedidos anteriores. '
+              'Lo que pediste como invitado en este celular no se pasa a esa cuenta.',
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              icon: const Icon(Icons.g_mobiledata, size: 28),
+              label: const Text('Entrar con Google'),
+              onPressed: () {
+                Navigator.pop(sheet);
+                _oauth(context, OAuthProvider.google, vincular: false);
+              },
+            ),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              icon: const Icon(Icons.apple),
+              label: const Text('Entrar con Apple'),
+              onPressed: () {
+                Navigator.pop(sheet);
+                _oauth(context, OAuthProvider.apple, vincular: false);
+              },
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Future<void> _cerrarSesion(BuildContext context) async {
+    final auth = Supabase.instance.client.auth;
+    await auth.signOut();
+    // Se sigue pidiendo como invitado.
+    await auth.signInAnonymously();
+    if (context.mounted) context.go('/');
   }
 
   Future<void> _vincularCorreo(BuildContext context) async {

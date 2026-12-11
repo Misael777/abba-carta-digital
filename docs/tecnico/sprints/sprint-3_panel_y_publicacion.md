@@ -39,13 +39,13 @@ Abba opera todo desde su panel (barra y admin), nosotros vemos las comisiones, l
 | ID | Estado | Notas |
 |---|---|---|
 | ABBA-50/51 Barra | ✅ | 3 columnas en vivo, sonido, deshacer, alerta de demora |
-| ABBA-52 Push | 🟡 | Servidor listo (`notificar` + FCM). Falta crear el proyecto Firebase y registrar el token en la app |
+| ABBA-52 Push | 🟡 código listo | App Android/iOS registra el celular tras el primer pago (`registrar_dispositivo`) y abre el pedido al tocar el aviso. Falta crear Firebase (ver CONFIGURAR_LLAVES 4b). Web y panel: sin push (estado en vivo + sonido en la barra) |
 | ABBA-53 Carta | ✅ | Agotados (barra) y edición con fotos a R2 (admin) |
 | ABBA-54 Local, horario, mesas | ✅ | PDF de QR por mesa |
 | ABBA-55 Reportes y reembolsos | ✅ | |
 | ABBA-56 Conectar pasarela | ✅ | OAuth de MP y llaves de Culqi en Vault |
 | ABBA-57 Comisiones | ✅ | Por mes y liquidaciones |
-| ABBA-58 Cuenta del cliente | ✅ | Guardar correo, historial, "Pide de nuevo", eliminar cuenta. Google/Apple: pendiente de configurar proveedores |
+| ABBA-58 Cuenta del cliente | ✅ | Guardar correo, historial, "Pide de nuevo", eliminar cuenta. Google/Apple en código (vincula al invitado sin perder pedidos); falta activar los proveedores en Supabase |
 | ABBA-59 Legal | ✅ texto base | Revisar con abogado; falta URL del Libro de Reclamaciones de Abba |
 | ABBA-60 Tiendas | 🟡 | Flujo `mobile.yml` listo; faltan cuentas de Google Play y Apple |
-| ABBA-61 Staging y carga | ⏳ | Requiere proyecto Supabase de staging |
+| ABBA-61 Staging y carga | 🟡 | Script k6 listo (`tools/carga/`): 150 mirando + 320 pedidos. Falta correrlo contra el Supabase de pruebas |

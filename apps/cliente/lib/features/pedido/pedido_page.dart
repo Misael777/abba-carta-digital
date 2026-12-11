@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
+import '../../data/push.dart';
 
 final _pedidoProvider = StreamProvider.family<PedidoVivo, String>(
   (ref, id) => ref.watch(pedidosRepositorioProvider).seguir(id),
@@ -38,6 +39,11 @@ class PedidoPage extends ConsumerWidget {
         data: (p) {
           final mesa = p.modalidad == Modalidad.mesa;
           final paso = p.estado.paso;
+          if (p.estado == EstadoPedido.pagado ||
+              p.estado == EstadoPedido.enPreparacion) {
+            // Tras pagar es cuando tiene sentido pedir permiso de avisos.
+            ref.watch(avisosPushProvider);
+          }
           final titulo = switch (p.estado) {
             EstadoPedido.pagoPendiente ||
             EstadoPedido.creado => 'Esperando confirmación del pago…',

@@ -222,3 +222,34 @@ describe("comisiones", () => {
     await assert.rejects(como(db, null, (tx) => tx.query(`select * from public.pagos`)));
   });
 });
+
+describe("dispositivos (push)", () => {
+  const token = "tok_" + "x".repeat(40);
+
+  test("un cliente registra su celular", async () => {
+    await como(db, cliente1, (tx) => tx.query(`select public.registrar_dispositivo($1, 'android')`, [token]));
+    const r = await db.query(`select usuario_id from public.dispositivos where token = $1`, [token]);
+    assert.equal(r.rows[0].usuario_id, cliente1);
+  });
+
+  test("si el celular cambia de usuario, el token pasa al nuevo", async () => {
+    await como(db, cliente2, (tx) => tx.query(`select public.registrar_dispositivo($1, 'android')`, [token]));
+    const r = await db.query(`select usuario_id from public.dispositivos where token = $1`, [token]);
+    assert.equal(r.rows.length, 1);
+    assert.equal(r.rows[0].usuario_id, cliente2);
+  });
+
+  test("un cliente no ve los celulares de otros", async () => {
+    const r = await como(db, cliente1, (tx) => tx.query(`select token from public.dispositivos`));
+    assert.equal(r.rows.length, 0);
+  });
+
+  test("anónimo sin sesión no puede registrar", async () => {
+    await assert.rejects(como(db, null, (tx) => tx.query(`select public.registrar_dispositivo($1, 'web')`, [token])));
+  });
+
+  test("rechaza plataforma o token inválidos", async () => {
+    await assert.rejects(como(db, cliente1, (tx) => tx.query(`select public.registrar_dispositivo($1, 'tv')`, [token])));
+    await assert.rejects(como(db, cliente1, (tx) => tx.query(`select public.registrar_dispositivo('corto', 'ios')`)));
+  });
+});

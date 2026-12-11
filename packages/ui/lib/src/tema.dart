@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'fuentes.dart';
 
 import 'colores.dart';
 
@@ -13,7 +13,7 @@ abstract final class AbbaTema {
     BuildContext context, {
     double size = 24,
     FontWeight weight = FontWeight.w700,
-  }) => GoogleFonts.playfairDisplay(
+  }) => AbbaFuentes.playfair(
     fontSize: size,
     fontWeight: weight,
     color: context.abba.texto,
@@ -42,31 +42,31 @@ abstract final class AbbaTema {
       colorScheme: esquema,
       brightness: brillo,
     );
-    final texto = GoogleFonts.dmSansTextTheme(
+    final texto = AbbaFuentes.textTheme(
       base.textTheme,
     ).apply(bodyColor: c.texto, displayColor: c.texto);
     final titulos = texto.copyWith(
-      displayLarge: GoogleFonts.playfairDisplay(
+      displayLarge: AbbaFuentes.playfair(
         textStyle: texto.displayLarge,
         fontWeight: FontWeight.w800,
       ),
-      displayMedium: GoogleFonts.playfairDisplay(
+      displayMedium: AbbaFuentes.playfair(
         textStyle: texto.displayMedium,
         fontWeight: FontWeight.w800,
       ),
-      displaySmall: GoogleFonts.playfairDisplay(
+      displaySmall: AbbaFuentes.playfair(
         textStyle: texto.displaySmall,
         fontWeight: FontWeight.w700,
       ),
-      headlineLarge: GoogleFonts.playfairDisplay(
+      headlineLarge: AbbaFuentes.playfair(
         textStyle: texto.headlineLarge,
         fontWeight: FontWeight.w700,
       ),
-      headlineMedium: GoogleFonts.playfairDisplay(
+      headlineMedium: AbbaFuentes.playfair(
         textStyle: texto.headlineMedium,
         fontWeight: FontWeight.w700,
       ),
-      headlineSmall: GoogleFonts.playfairDisplay(
+      headlineSmall: AbbaFuentes.playfair(
         textStyle: texto.headlineSmall,
         fontWeight: FontWeight.w700,
       ),
@@ -83,7 +83,7 @@ abstract final class AbbaTema {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.playfairDisplay(
+        titleTextStyle: AbbaFuentes.playfair(
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: c.texto,
@@ -103,7 +103,7 @@ abstract final class AbbaTema {
           backgroundColor: c.marca,
           foregroundColor: c.sobreMarca,
           minimumSize: const Size(48, 52),
-          textStyle: GoogleFonts.dmSans(
+          textStyle: AbbaFuentes.dmSans(
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -122,7 +122,7 @@ abstract final class AbbaTema {
         backgroundColor: c.superficie,
         selectedColor: c.marcaSuave,
         side: BorderSide(color: c.linea),
-        labelStyle: GoogleFonts.dmSans(
+        labelStyle: AbbaFuentes.dmSans(
           fontWeight: FontWeight.w600,
           color: c.texto,
         ),
@@ -140,7 +140,7 @@ abstract final class AbbaTema {
       dividerTheme: DividerThemeData(color: c.linea, thickness: 1),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: c.marcaProfunda,
-        contentTextStyle: GoogleFonts.dmSans(
+        contentTextStyle: AbbaFuentes.dmSans(
           color: c.fondo,
           fontWeight: FontWeight.w600,
         ),

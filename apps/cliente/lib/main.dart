@@ -6,9 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
+import 'app/monitoreo.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await conMonitoreo(_arrancar);
+}
+
+Future<void> _arrancar() async {
   // URLs limpias en la web: pide.abba.pe/m/4 (sin #).
   usePathUrlStrategy();
 

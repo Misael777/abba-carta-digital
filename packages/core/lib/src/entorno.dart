@@ -44,6 +44,32 @@ abstract final class Entorno {
     'LIBRO_RECLAMACIONES_URL',
   );
 
+  /// DSN de Sentry para reportar errores (público). Vacío = sin monitoreo.
+  static const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+
+  /// Firebase (solo notificaciones push en Android e iOS). Son valores
+  /// públicos de la consola de Firebase → Configuración del proyecto → Tus apps.
+  /// Si faltan, la app funciona igual pero sin push (el estado del pedido
+  /// se sigue viendo en vivo dentro de la app).
+  static const firebaseProjectId = String.fromEnvironment(
+    'FIREBASE_PROJECT_ID',
+  );
+  static const firebaseSenderId = String.fromEnvironment('FIREBASE_SENDER_ID');
+  static const firebaseApiKeyAndroid = String.fromEnvironment(
+    'FIREBASE_API_KEY_ANDROID',
+  );
+  static const firebaseAppIdAndroid = String.fromEnvironment(
+    'FIREBASE_APP_ID_ANDROID',
+  );
+  static const firebaseApiKeyIos = String.fromEnvironment(
+    'FIREBASE_API_KEY_IOS',
+  );
+  static const firebaseAppIdIos = String.fromEnvironment('FIREBASE_APP_ID_IOS');
+  static const firebaseIosBundleId = String.fromEnvironment(
+    'FIREBASE_IOS_BUNDLE_ID',
+    defaultValue: 'pe.abba.abbaCliente',
+  );
+
   /// Modo demo: la app usa la carta incluida en la app, sin Supabase ni pagos reales.
   static const modoDemo = bool.fromEnvironment('MODO_DEMO');
 

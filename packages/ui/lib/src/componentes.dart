@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'fuentes.dart';
 
 import 'colores.dart';
 
@@ -13,7 +13,7 @@ class AbbaWordmark extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     'Abba',
     semanticsLabel: 'Abba',
-    style: GoogleFonts.shrikhand(
+    style: AbbaFuentes.shrikhand(
       fontSize: size,
       color: color ?? context.abba.marca,
       height: 1,
@@ -30,7 +30,7 @@ class AbbaPrecio extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     texto,
-    style: GoogleFonts.playfairDisplay(
+    style: AbbaFuentes.playfair(
       fontSize: size,
       fontWeight: FontWeight.w700,
       color: context.abba.texto,

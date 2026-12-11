@@ -15,6 +15,8 @@ cp env/dev.example.json env/dev.json     # env/dev.json NO se sube a GitHub
 | `LOCAL_ID` | Déjalo como está (`...abba`): es el id de Abba que crea `seed.sql` |
 | `MP_PUBLIC_KEY` | Mercado Pago Developers → tu aplicación → Credenciales de prueba → Public Key |
 | `CULQI_PUBLIC_KEY` | Panel de Culqi → Desarrollo → Llaves → llave pública (`pk_test_...`) |
+| `SENTRY_DSN` *(opcional)* | sentry.io → crea un proyecto Flutter → Client Keys (DSN). Vacío = sin reporte de errores |
+| `FIREBASE_*` *(opcional, push)* | Ver sección 4b. Vacío = sin notificaciones push (el pedido igual se ve en vivo en la app) |
 
 Estas llaves **son públicas por diseño**: viajan dentro de la app. La seguridad la pone la base de datos (RLS).
 
@@ -50,6 +52,43 @@ supabase db push --include-seed                  # además carga la carta de Abb
 
 - **Authentication → Sign In / Providers → Allow anonymous sign-ins**: activado (el cliente pide sin registrarse).
 - **Authentication → Rate limits**: dejar los valores por defecto.
+- **Authentication → Sign In / Providers → Allow manual linking**: activado (convierte al invitado en cuenta con Google/Apple sin perder sus pedidos).
+- **Authentication → URL Configuration**:
+  - *Site URL*: la web del cliente (p. ej. `https://pide.abba.pe`).
+  - *Redirect URLs*: `https://pide.abba.pe/cuenta`, `http://localhost:8080/cuenta` y `pe.abba.abbacliente://login-callback/` (app móvil).
+
+### 4a. Login con Google y Apple (opcional)
+
+- **Google**: Google Cloud Console → APIs y servicios → Credenciales → *ID de cliente OAuth* tipo **Aplicación web**.
+  En *URI de redireccionamiento autorizados* pon `https://<ref>.supabase.co/auth/v1/callback`.
+  Copia el Client ID y el Secret en Supabase → Authentication → Providers → **Google**.
+- **Apple** (obligatorio si la app de iOS ofrece Google): Apple Developer → Identifiers → un **Services ID**
+  con *Sign in with Apple*, return URL `https://<ref>.supabase.co/auth/v1/callback`, y una **Key** de Sign in with Apple.
+  Completa Supabase → Authentication → Providers → **Apple** (Services ID, Team ID, Key ID y la llave `.p8`).
+
+### 4b. Notificaciones push con Firebase (opcional)
+
+1. console.firebase.google.com → **Crear proyecto** (sin Analytics).
+2. *Agregar app* **Android** con el paquete `pe.abba.abba_cliente` y *agregar app* **iOS** con el bundle `pe.abba.abbaCliente`.
+   No hace falta descargar `google-services.json` ni `GoogleService-Info.plist`: copia sus valores a `env/dev.json`:
+
+   | Variable | En `google-services.json` / `GoogleService-Info.plist` |
+   |---|---|
+   | `FIREBASE_PROJECT_ID` | `project_id` / `PROJECT_ID` |
+   | `FIREBASE_SENDER_ID` | `project_number` / `GCM_SENDER_ID` |
+   | `FIREBASE_API_KEY_ANDROID` | `current_key` (Android) |
+   | `FIREBASE_APP_ID_ANDROID` | `mobilesdk_app_id` (Android) |
+   | `FIREBASE_API_KEY_IOS` | `API_KEY` (iOS) |
+   | `FIREBASE_APP_ID_IOS` | `GOOGLE_APP_ID` (iOS) |
+
+3. **Servidor**: Configuración del proyecto → Cuentas de servicio → *Generar nueva clave privada*.
+   Pega ese JSON (en una sola línea) en `FCM_SERVICE_ACCOUNT_JSON` de `supabase/functions/.env`.
+4. **iOS**: Apple Developer → Keys → una llave **APNs**; súbela en Firebase → Configuración → Cloud Messaging.
+   En Xcode activa *Push Notifications* y *Background Modes → Remote notifications* en el target Runner.
+5. Activa el webhook de la sección 6 ("Push al cambiar pedido").
+
+La app pide permiso de avisos **después del primer pago** (no al abrirla) y registra el celular con
+`registrar_dispositivo`. En la web no hay push: el seguimiento se actualiza en vivo.
 
 ## 5. Crear el primer usuario admin de Abba
 
