@@ -68,3 +68,42 @@ cd supabase/tests && npm install && npm test
 ```
 
 Usan PGlite (Postgres en memoria) con las mismas migraciones y la misma carta.
+
+## 6. Webhooks y notificaciones
+
+| Qué | Dónde | Valor |
+|---|---|---|
+| Webhook Mercado Pago | MP Developers → tu app → Webhooks (evento **Pagos**) | `https://<ref>.supabase.co/functions/v1/webhook-mp?local=00000000-0000-0000-0000-00000000abba` · copia la "clave secreta" en `MP_WEBHOOK_SECRET` |
+| Webhook Culqi | Panel Culqi → Eventos → `charge.creation.succeeded` y `charge.refund...` | `https://<ref>.supabase.co/functions/v1/webhook-culqi?local=...abba&clave=<CULQI_WEBHOOK_CLAVE>` |
+| Redirect OAuth de MP | MP Developers → tu app → URL de redireccionamiento | `https://<ref>.supabase.co/functions/v1/mp-conectar` |
+| Push al cambiar pedido | Supabase → Database → Webhooks → tabla `pedidos`, evento **Update**, tipo *Supabase Edge Functions* → `notificar` | Header `x-webhook-secreto: <NOTIFICAR_SECRETO>` |
+| Tareas programadas | Supabase → Database → Extensions → **pg_cron** | La migración `..._cron.sql` crea las tareas sola si la extensión está activa |
+
+## 7. Cloudflare
+
+1. **R2** → crea el bucket `abba-img` → *Settings → Public access* → conecta el dominio `img.<dominio>`.
+2. **CORS del bucket** (para que el panel suba fotos desde el navegador):
+   ```json
+   [{ "AllowedOrigins": ["https://panel.<dominio>"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["Content-Type"], "MaxAgeSeconds": 3600 }]
+   ```
+3. **R2 → Manage API tokens** → token con permiso *Object Read & Write* sobre `abba-img` → `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY`.
+4. **Pages**: crea los proyectos `abba-cliente`, `abba-panel` (prod) y `abba-cliente-dev`, `abba-panel-dev`, y conéctales `pide.`, `panel.`, `dev.pide.`, `dev.panel.`.
+
+## 8. Secretos de GitHub (despliegue automático)
+
+GitHub → Settings → **Environments** → crea `dev` y `prod`, y en cada uno:
+
+| Secreto | Valor |
+|---|---|
+| `SUPABASE_ACCESS_TOKEN` | supabase.com → Account → Access Tokens |
+| `SUPABASE_PROJECT_REF` | ref del proyecto de ese ambiente |
+| `SUPABASE_DB_PASSWORD` | contraseña de la base de ese ambiente |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens (plantilla *Cloudflare Pages: Edit*) |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare → panel derecho de tu cuenta |
+| `ENV_JSON` | el contenido completo de `env/<ambiente>.json` |
+
+Solo en `prod`: `SUPABASE_DB_URL` y `BACKUP_PASSPHRASE` (respaldo), `R2_BACKUP_BUCKET`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, y para Android `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+Con eso:
+- **push a `main`** → se despliega solo a **dev**.
+- **tag `v1.0.0`** (`git tag v1.0.0 && git push --tags`) → se despliega a **producción** y se compilan las apps de Android e iOS.

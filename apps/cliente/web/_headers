@@ -1,0 +1,8 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+  # Solo reporte hasta validar en el piloto que no bloquea a Mercado Pago / Culqi; luego cambiar a Content-Security-Policy.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://sdk.mercadopago.com https://*.mercadopago.com https://*.mercadopago.com.pe https://http2.mlstatic.com https://checkout.culqi.com https://*.culqi.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.culqi.com https://http2.mlstatic.com; font-src 'self' https://fonts.gstatic.com https://http2.mlstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.mercadopago.com https://*.mercadopago.com.pe https://*.mercadolibre.com https://http2.mlstatic.com https://*.culqi.com https://fonts.gstatic.com https://fonts.googleapis.com https://www.gstatic.com; frame-src https://*.mercadopago.com https://*.mercadopago.com.pe https://*.mercadolibre.com https://*.culqi.com; worker-src 'self' blob:

@@ -6,6 +6,8 @@ import '../features/carta/inicio_page.dart';
 import '../features/carrito/carrito_page.dart';
 import '../features/carta/producto_page.dart';
 import '../features/checkout/pagar_page.dart';
+import '../features/cuenta/cuenta_page.dart';
+import '../features/cuenta/legal_page.dart';
 import '../features/pedido/pedido_page.dart';
 
 /// Mesa desde la que se está pidiendo (null = para llevar).
@@ -34,6 +36,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/buscar', builder: (_, _) => const BuscarPage()),
       GoRoute(path: '/carrito', builder: (_, _) => const CarritoPage()),
       GoRoute(path: '/pagar', builder: (_, _) => const PagarPage()),
+      GoRoute(path: '/cuenta', builder: (_, _) => const CuentaPage()),
+      GoRoute(path: '/legal', builder: (_, _) => const LegalPage()),
       GoRoute(
         path: '/pedido/:id',
         builder: (_, s) => PedidoPage(pedidoId: s.pathParameters['id']!),

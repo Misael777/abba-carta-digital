@@ -1,0 +1,72 @@
+# Apps de tienda. Se ejecuta con un tag v*.*.* o a mano.
+# Secretos (environment prod):
+#   ENV_JSON                     → env/prod.json (llaves públicas)
+#   ANDROID_KEYSTORE_BASE64      → keystore .jks en base64
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# iOS: se compila en macOS. La firma y subida a TestFlight requieren certificados de Apple
+# (ver docs/tecnico/07_plataformas_y_publicacion.md); sin ellos se genera un build sin firmar.
+name: Apps móviles
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      ENV_JSON: ${{ secrets.ENV_JSON }}
+      KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.5
+          channel: stable
+          cache: true
+      - name: Configurar llaves
+        run: |
+          printf '%s' "${ENV_JSON:-{\}}" > env/build.json
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > apps/cliente/android/app/abba.jks
+            cat > apps/cliente/android/key.properties <<EOF
+          storeFile=abba.jks
+          storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          EOF
+          fi
+      - name: Build AAB
+        working-directory: apps/cliente
+        run: flutter build appbundle --release --dart-define-from-file=../../env/build.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abba-android-aab
+          path: apps/cliente/build/app/outputs/bundle/release/app-release.aab
+
+  ios:
+    runs-on: macos-latest
+    environment: prod
+    env:
+      ENV_JSON: ${{ secrets.ENV_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.5
+          channel: stable
+          cache: true
+      - run: printf '%s' "${ENV_JSON:-{\}}" > env/build.json
+      - name: Build iOS (sin firmar)
+        working-directory: apps/cliente
+        run: flutter build ipa --release --no-codesign --dart-define-from-file=../../env/build.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abba-ios-xcarchive
+          path: apps/cliente/build/ios/archive

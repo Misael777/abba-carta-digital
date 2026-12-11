@@ -39,6 +39,11 @@ abstract final class Entorno {
     defaultValue: 'https://pide.abba.pe',
   );
 
+  /// Libro de Reclamaciones virtual del local (obligatorio en Perú).
+  static const libroReclamacionesUrl = String.fromEnvironment(
+    'LIBRO_RECLAMACIONES_URL',
+  );
+
   /// Modo demo: la app usa la carta incluida en la app, sin Supabase ni pagos reales.
   static const modoDemo = bool.fromEnvironment('MODO_DEMO');
 

@@ -21,3 +21,18 @@ Ver la checklist completa en [lanzamiento_prd.md](lanzamiento_prd.md).
 
 ## Entregable
 **v1.0.0 en producción.** QR en todas las mesas.
+
+---
+
+## Estado (actualizado 10-12-2026)
+
+| ID | Estado | Notas |
+|---|---|---|
+| ABBA-70 Ajustes del piloto | ⏳ | Después del piloto |
+| ABBA-71 Seguridad | 🟡 | RLS con pruebas, gitleaks en CI, cabeceras web (CSP en modo reporte hasta el piloto) |
+| ABBA-72 Rendimiento | ⏳ | Medir con Lighthouse en dev; empaquetar fuentes para evitar el parpadeo inicial |
+| ABBA-73 Observabilidad | ⏳ | Falta crear Sentry y monitor de disponibilidad |
+| ABBA-74 Respaldo | ✅ flujo | `backup.yml` semanal cifrado a R2; probar restauración |
+| ABBA-75 Capacitación | ✅ | [docs/operacion/GUIA_BARRA.md](../../operacion/GUIA_BARRA.md) |
+| ABBA-76 Publicación | 🟡 | `deploy.yml` (dev en cada push, prod con tag) listo; faltan secretos |
+| ABBA-77 Runbook y accesos | ✅ | Runbook en [05](../05_infraestructura_y_devops.md); configuración en [CONFIGURAR_LLAVES](../CONFIGURAR_LLAVES.md) |

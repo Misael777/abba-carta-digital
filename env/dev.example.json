@@ -8,5 +8,6 @@
   "CULQI_PUBLIC_KEY": "",
   "IMG_BASE_URL": "https://img.tu-dominio.pe/",
   "MODO_DEMO": false,
-  "APP_URL": "http://localhost:8080"
+  "APP_URL": "http://localhost:8080",
+  "LIBRO_RECLAMACIONES_URL": ""
 }

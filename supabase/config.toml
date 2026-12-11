@@ -386,3 +386,16 @@ s3_region = "env(S3_REGION)"
 s3_access_key = "env(S3_ACCESS_KEY)"
 # Configures AWS_SECRET_ACCESS_KEY for S3 bucket
 s3_secret_key = "env(S3_SECRET_KEY)"
+
+# Funciones llamadas por terceros (sin JWT de usuario); validan firma/clave propia.
+[functions.webhook-mp]
+verify_jwt = false
+
+[functions.webhook-culqi]
+verify_jwt = false
+
+[functions.mp-conectar]
+verify_jwt = false
+
+[functions.notificar]
+verify_jwt = false

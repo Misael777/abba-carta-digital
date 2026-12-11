@@ -164,7 +164,8 @@ begin
         end if;
         v_unit := v_unit + v_opc.extra_cent;
         v_snap := v_snap || jsonb_build_object('grupo', v_grupo.titulo, 'opcion', v_opc.nombre,
-                                               'extra_cent', v_opc.extra_cent);
+                                               'extra_cent', v_opc.extra_cent,
+                                               'grupo_codigo', v_grupo.codigo, 'opcion_codigo', v_opc.codigo);
       end loop;
     end loop;
 

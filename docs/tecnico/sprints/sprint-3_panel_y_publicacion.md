@@ -31,3 +31,21 @@ Abba opera todo desde su panel (barra y admin), nosotros vemos las comisiones, l
 - Cuenta de pasarela aprobada (antes del piloto).
 - Una persona de barra para probar el panel.
 - QR impresos colocados.
+
+---
+
+## Estado (actualizado 10-12-2026)
+
+| ID | Estado | Notas |
+|---|---|---|
+| ABBA-50/51 Barra | ✅ | 3 columnas en vivo, sonido, deshacer, alerta de demora |
+| ABBA-52 Push | 🟡 | Servidor listo (`notificar` + FCM). Falta crear el proyecto Firebase y registrar el token en la app |
+| ABBA-53 Carta | ✅ | Agotados (barra) y edición con fotos a R2 (admin) |
+| ABBA-54 Local, horario, mesas | ✅ | PDF de QR por mesa |
+| ABBA-55 Reportes y reembolsos | ✅ | |
+| ABBA-56 Conectar pasarela | ✅ | OAuth de MP y llaves de Culqi en Vault |
+| ABBA-57 Comisiones | ✅ | Por mes y liquidaciones |
+| ABBA-58 Cuenta del cliente | ✅ | Guardar correo, historial, "Pide de nuevo", eliminar cuenta. Google/Apple: pendiente de configurar proveedores |
+| ABBA-59 Legal | ✅ texto base | Revisar con abogado; falta URL del Libro de Reclamaciones de Abba |
+| ABBA-60 Tiendas | 🟡 | Flujo `mobile.yml` listo; faltan cuentas de Google Play y Apple |
+| ABBA-61 Staging y carga | ⏳ | Requiere proyecto Supabase de staging |

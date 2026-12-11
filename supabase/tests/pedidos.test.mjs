@@ -247,3 +247,20 @@ describe("tareas programadas", () => {
     await assert.rejects(pedir(u, { items: [{ producto: "c1", cantidad: 1 }] }), /Demasiados/);
   });
 });
+
+describe("cuentas", () => {
+  test("eliminar un usuario conserva sus pedidos sin dueño", async () => {
+    const u = await crearUsuario(db);
+    const p = await pedir(u, { items: [{ producto: "c1", cantidad: 1 }] });
+    await db.query(`delete from auth.users where id = $1`, [u]);
+    const r = await db.query(`select cliente_id from public.pedidos where id = $1`, [p.id]);
+    assert.equal(r.rows[0].cliente_id, null);
+  });
+
+  test("las opciones guardan sus códigos para 'Pide de nuevo'", async () => {
+    const u = await crearUsuario(db);
+    const p = await pedir(u, { items: [latteAvena] });
+    const r = await db.query(`select opciones from public.pedido_items where pedido_id = $1`, [p.id]);
+    assert.ok(r.rows[0].opciones.some((o) => o.grupo_codigo === "leche" && o.opcion_codigo === "deslac"));
+  });
+});

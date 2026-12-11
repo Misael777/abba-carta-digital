@@ -75,7 +75,7 @@ class PedidosSupabase implements PedidosRepositorio {
 
   static const _select =
       'id, codigo, estado, modalidad, mesa, hora_recojo, notas, sorbete, total_cent, '
-      'creado_en, pagado_en, listo_en, pedido_items(nombre, cantidad, unit_cent, opciones)';
+      'creado_en, pagado_en, listo_en, pedido_items(producto_id, nombre, cantidad, unit_cent, opciones)';
 
   @override
   Future<PedidoCreado> crear(
@@ -231,6 +231,8 @@ class PedidosDemo implements PedidosRepositorio {
             nombre: l.producto.nombre,
             cantidad: l.cantidad,
             unitCent: l.unitCent,
+            productoId: l.producto.uuid ?? l.producto.id,
+            seleccion: l.seleccion,
           ),
       ],
     );

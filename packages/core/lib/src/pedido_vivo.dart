@@ -50,23 +50,43 @@ class ItemPedido {
     required this.nombre,
     required this.cantidad,
     required this.unitCent,
+    this.productoId,
     this.opciones = const [],
+    this.seleccion = const {},
   });
 
-  factory ItemPedido.fromMap(Map<String, dynamic> m) => ItemPedido(
-    nombre: m['nombre'] as String,
-    cantidad: (m['cantidad'] as num).toInt(),
-    unitCent: (m['unit_cent'] as num).toInt(),
-    opciones: [
-      for (final o in (m['opciones'] as List? ?? const []))
-        (o as Map)['opcion'] as String,
-    ],
-  );
+  factory ItemPedido.fromMap(Map<String, dynamic> m) {
+    final ops = [
+      for (final o in (m['opciones'] as List? ?? const [])) o as Map,
+    ];
+    final sel = <String, Set<String>>{};
+    for (final o in ops) {
+      final g = o['grupo_codigo'] as String?;
+      final c = o['opcion_codigo'] as String?;
+      if (g != null && c != null) (sel[g] ??= {}).add(c);
+    }
+    return ItemPedido(
+      nombre: m['nombre'] as String,
+      cantidad: (m['cantidad'] as num).toInt(),
+      unitCent: (m['unit_cent'] as num).toInt(),
+      productoId: m['producto_id'] as String?,
+      opciones: [for (final o in ops) o['opcion'] as String],
+      seleccion: sel,
+    );
+  }
 
   final String nombre;
   final int cantidad;
   final int unitCent;
+
+  /// Id (uuid) del producto en la base, para "Pide de nuevo".
+  final String? productoId;
+
+  /// Nombres de las opciones elegidas (para mostrar).
   final List<String> opciones;
+
+  /// Códigos de las opciones por grupo (para volver a pedir igual).
+  final Map<String, Set<String>> seleccion;
 }
 
 /// Pedido tal como lo ve el cliente o la barra.

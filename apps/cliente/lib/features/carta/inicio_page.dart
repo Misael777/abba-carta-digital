@@ -133,6 +133,12 @@ class _Cabecera extends ConsumerWidget {
                   style: TextStyle(color: c.atenuado),
                 ),
               ),
+              const Spacer(),
+              IconButton(
+                tooltip: 'Mi cuenta y pedidos',
+                onPressed: () => context.push('/cuenta'),
+                icon: const Icon(Icons.person_outline),
+              ),
             ],
           ),
           const SizedBox(height: 14),

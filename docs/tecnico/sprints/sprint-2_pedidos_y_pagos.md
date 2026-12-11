@@ -26,3 +26,21 @@ En dev: escanear el QR de prueba, pedir 2 lattes + 1 cheesecake, pagar con Yape 
 ## Riesgos
 - Webview + SDK de pago en iOS → probar temprano (inicio del sprint).
 - Afiliación real de Abba aún en trámite → no bloquea: todo en sandbox.
+
+---
+
+## Estado (actualizado 10-12-2026)
+
+| ID | Estado | Notas |
+|---|---|---|
+| ABBA-30 Carrito | ✅ | Sumar, quitar con deshacer, máx. 20, notas 280 |
+| ABBA-31 Mesa / llevar | ✅ | Hora de recojo en bloques de 15 min dentro del horario |
+| ABBA-32 crear-pedido | ✅ | Hecho como función de base `crear_pedido()` (más seguro y probado): valida, valoriza, idempotente, anti-abuso |
+| ABBA-33 crear-pago | ✅ | Edge Function; total y comisión desde la base |
+| ABBA-34 Webhooks | ✅ | `webhook-mp`, `webhook-culqi`: firma/clave, deduplicación, consulta a la API |
+| ABBA-35 Pantalla de pago | ✅ | Yape (celular + código) y tarjeta; boleta/factura con RUC |
+| ABBA-36 Pago en móvil | ✅ código | `pagar.html` en webview. **Probar con credenciales sandbox** |
+| ABBA-37 Seguimiento | ✅ | Tiempo real |
+| ABBA-38 Crons | ✅ | `pg_cron`: expirar pedidos y liquidación mensual |
+| ABBA-39 Integración punta a punta | 🟡 | Probado en base de datos (63 pruebas) y modo demo; falta con sandbox real |
+| ABBA-40 Doble cobro | ✅ | Idempotencia en pedido, pago (MP) y webhook; pruebas |
