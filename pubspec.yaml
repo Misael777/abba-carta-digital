@@ -1,0 +1,9 @@
+name: abba_workspace
+publish_to: none
+environment:
+  sdk: ^3.11.0
+workspace:
+  - apps/cliente
+  - apps/panel
+  - packages/core
+  - packages/ui

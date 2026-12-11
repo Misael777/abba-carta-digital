@@ -39,7 +39,7 @@ PWA: `manifest.json` con nombre "Abba en tu mesa", íconos y color oliva; servic
 
 | Workflow | Disparador | Hace |
 |---|---|---|
-| `ci.yml` | cada PR | `melos analyze`, `melos test`, `deno lint` + `deno test` de functions, `supabase db lint`, pruebas pgTAP de RLS |
+| `ci.yml` | cada PR | `flutter analyze`, pruebas de `core`, `ui` y `cliente`, build web, `deno lint` + `deno test` de functions, `supabase db lint`, pruebas pgTAP de RLS |
 | `deploy-dev.yml` | merge a `main` | migraciones + functions a dev; `flutter build web` → Pages dev |
 | `deploy-prod.yml` | tag `v*.*.*` | migraciones + functions a prod; web a Pages prod; subir sourcemaps a Sentry |
 | `mobile.yml` | tag `v*.*.*` | Android AAB → Play (prueba interna); iOS IPA → TestFlight (runner **macOS**) |

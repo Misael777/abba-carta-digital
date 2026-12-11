@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    name: Flutter (análisis y pruebas)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.5
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed apps packages
+      - run: flutter analyze --fatal-infos
+      - name: Pruebas abba_core
+        run: dart test
+        working-directory: packages/core
+      - name: Pruebas abba_ui
+        run: flutter test
+        working-directory: packages/ui
+      - name: Pruebas app cliente
+        run: flutter test
+        working-directory: apps/cliente
+      - name: Build web cliente
+        run: flutter build web --release
+        working-directory: apps/cliente
+
+  functions:
+    name: Edge Functions (lint y pruebas)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno fmt --check
+      - run: deno lint
+      - run: deno task check
+      - run: deno task test

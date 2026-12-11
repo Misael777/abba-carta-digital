@@ -8,7 +8,7 @@ Dejar listo todo lo necesario para construir y **comprobar en sandbox que podemo
 
 | ID | Historia | Pts | Criterios de aceptación |
 |---|---|---|---|
-| ABBA-01 | Como equipo, quiero el monorepo con CI para trabajar con calidad desde el día 1 | 3 | Monorepo con `melos`; apps `cliente` y `panel` creadas; `core` y `ui`; CI corre análisis y pruebas en cada PR; `main` protegida |
+| ABBA-01 | Como equipo, quiero el monorepo con CI para trabajar con calidad desde el día 1 | 3 | Monorepo con pub workspaces; apps `cliente` y `panel` creadas; `core` y `ui`; CI corre análisis y pruebas en cada PR; `main` protegida |
 | ABBA-02 | Como equipo, quiero los ambientes creados | 3 | Supabase `abba-dev` y `abba-prod`; Cloudflare (dominio, Pages, R2); Firebase dev y prod; Sentry; secretos cargados; documento de accesos (fuera del repo) |
 | ABBA-03 | Como negocio, quiero saber qué pasarela permite separar la comisión | 2 | Respuesta escrita de MP y de Culqi: split en Perú, con Yape, tarifas, tiempos de afiliación |
 | ABBA-04 | Como equipo, quiero la interfaz `Pasarela` y los adaptadores base | 3 | `pasarela.ts` + `mercadopago.ts` + `culqi.ts` con `crearCobro`, `consultar`, `validarWebhook`; pruebas unitarias con respuestas simuladas |
@@ -29,3 +29,19 @@ Dejar listo todo lo necesario para construir y **comprobar en sandbox que podemo
 
 ## Riesgos del sprint
 - Si la pasarela demora la respuesta comercial → seguir con el spike técnico; la decisión puede pasar a la semana 2 sin bloquear el Sprint 1.
+
+---
+
+## Estado (actualizado 10-12-2026)
+
+| ID | Estado | Notas |
+|---|---|---|
+| ABBA-01 | ✅ Hecho (falta proteger `main` en GitHub) | Workspace en la raíz: `apps/cliente`, `apps/panel`, `packages/core`, `packages/ui`. CI en `.github/workflows/ci.yml` |
+| ABBA-02 | ⏳ Bloqueado: necesita las cuentas | Crear Supabase (dev/prod), Cloudflare, Firebase, Sentry y el dominio |
+| ABBA-03 | ⏳ Pendiente (comercial) | Consultar a Mercado Pago y Culqi |
+| ABBA-04 | ✅ Hecho | `supabase/functions/_shared/pasarelas/`, 11 pruebas. Formato de las API **por confirmar** en ABBA-05 |
+| ABBA-05 | ⏳ Bloqueado: necesita credenciales de prueba de MP y Culqi | |
+| ABBA-06 | ⏳ Bloqueado por ABBA-05 | |
+| ABBA-07 | ✅ Hecho | `packages/ui`: tema claro/oscuro, `AbbaWordmark`, `AbbaPrecio`, `AbbaEstado`; prueba de contraste AA |
+
+Además: `abba_core` con precios, validación de opciones, totales y comisión (11 pruebas); app cliente con ruta del QR `/m/:mesa`; `supabase init` con sesiones anónimas activadas.

@@ -42,7 +42,7 @@ abba-app/
 │       ├── notificar/
 │       └── liquidacion-mensual/
 ├── docs/                         # esta documentación
-├── melos.yaml                    # gestión del monorepo Dart
+├── pubspec.yaml                  # workspace de Dart (une apps y packages)
 └── .github/workflows/
 ```
 
@@ -62,7 +62,7 @@ Arquitectura por **features**: cada carpeta tiene `data/` (repositorios), `domai
 | Pagos | SDK JS de MP / Culqi (`dart:js_interop`) en web; `webview_flutter` en móvil |
 | Fotos (panel) | `image_picker`, `image` (compresión a WebP) |
 | Sonido (barra) | `audioplayers` |
-| Monorepo | `melos` |
+| Monorepo | pub workspaces de Dart (nativo, sin herramientas extra) |
 | Pruebas | `flutter_test`, `mocktail`, `integration_test`, `patrol` (opcional) |
 | Lint | `very_good_analysis` |
 

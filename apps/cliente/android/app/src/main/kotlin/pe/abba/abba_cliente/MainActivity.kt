@@ -1,0 +1,5 @@
+package pe.abba.abba_cliente
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
